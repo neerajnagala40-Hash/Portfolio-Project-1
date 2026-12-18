@@ -22,11 +22,46 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
+  <!-- ===================== SHARED HEADER =====================
+       DECISION: copied by hand into every page (no include plugin), so the
+       project stays within course tools. If you change a link here, change
+       it on every page. Only "aria-current" and the relative paths differ
+       between pages (pages inside /pages use "../" to reach the root). -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container-wl">
+        <a class="navbar-brand brand" href="../index.html">
+          <span class="brand__mark" aria-hidden="true">W</span>
+          Wanderlust
+        </a>
+        <!-- Bootstrap's collapse plugin opens/closes the menu on phones.
+             aria-controls/aria-expanded tell screen readers what the button
+             does and whether the menu is open (Bootstrap updates it). -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <!-- aria-current="page" marks the page you are on: screen readers
+                 announce it, and the CSS uses it to underline the link. -->
+            <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+            <li class="nav-item"><a class="nav-link" href="packages.html">Packages</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-accent btn-sm nav-cta" href="contact.html">Book a trip</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- =================== END SHARED HEADER =================== -->
+
   <main id="main">
     <section class="section" aria-labelledby="sg-title">
       <div class="container-wl">
         <header class="section-header animate-fade-up">
-          <span class="eyebrow">Phase 1</span>
+          <span class="eyebrow">Design system</span>
           <h1 id="sg-title">Wanderlust Style Guide</h1>
           <p class="lead-text">Every colour, font size, button and card the site is built from. Each one is defined once in <code>css/style.css</code>.</p>
         </header>
@@ -70,12 +105,11 @@
     <section class="section" aria-labelledby="cards-title">
       <div class="container-wl">
         <h2 id="cards-title">Cards</h2>
-        <!-- Photos arrive in Phase 2; the tinted box shows the reserved image space. -->
         <div class="card-grid">
           <article class="wl-card animate-fade-up delay-1">
-            <div class="wl-card__media"></div>
+            <div class="wl-card__media"><img src="../images/bali-temple.jpg" width="1200" height="900" loading="lazy" alt="Pura Ulun Danu temple reflected in Lake Bratan, Bali"></div>
             <div class="wl-card__body">
-              <span class="tag">Asia</span>
+              <span class="tag">Indonesia</span>
               <h3>Bali, Indonesia</h3>
               <p>Rice terraces, temples and sunsets over the Indian Ocean.</p>
               <div class="wl-card__footer">
@@ -85,7 +119,7 @@
             </div>
           </article>
           <article class="wl-card animate-fade-up delay-2">
-            <div class="wl-card__media"></div>
+            <div class="wl-card__media"><img src="../images/kerala-houseboat.jpg" width="1200" height="900" loading="lazy" alt="A thatched houseboat on a palm-lined Kerala backwater"></div>
             <div class="wl-card__body">
               <span class="tag">India</span>
               <h3>Kerala</h3>
@@ -97,7 +131,7 @@
             </div>
           </article>
           <article class="wl-card animate-fade-up delay-3">
-            <div class="wl-card__media"></div>
+            <div class="wl-card__media"><img src="../images/ladakh-road.jpg" width="1200" height="900" loading="lazy" alt="A motorcyclist on a mountain road in Ladakh"></div>
             <div class="wl-card__body">
               <span class="tag">India</span>
               <h3>Ladakh</h3>
@@ -112,6 +146,58 @@
       </div>
     </section>
   </main>
+
+  <!-- ===================== SHARED FOOTER =====================
+       Copied by hand into every page, like the header. -->
+  <footer class="site-footer">
+    <div class="container-wl footer-grid">
+      <div>
+        <a class="brand brand--light" href="../index.html">
+          <span class="brand__mark" aria-hidden="true">W</span>
+          Wanderlust
+        </a>
+        <p class="footer-about">Small-group and private trips to Bali, Kerala and Ladakh, guided by locals since 2014.</p>
+      </div>
+
+      <!-- Each link group is its own <nav> with a label, so screen-reader
+           users can tell the footer menus apart from the main menu. -->
+      <nav aria-label="Footer: explore">
+        <h2 class="footer-heading">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Book a trip</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Footer: popular trips">
+        <h2 class="footer-heading">Popular trips</h2>
+        <ul class="footer-links">
+          <li><a href="bali.html">Bali</a></li>
+          <li><a href="kerala.html">Kerala</a></li>
+          <li><a href="ladakh.html">Ladakh</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-heading">Get in touch</h2>
+        <!-- <address> is for the contact details of the page's owner.
+             tel: and mailto: links open the phone dialler / email app. -->
+        <address class="footer-contact">
+          <a href="tel:+918000000000">+91 80000 00000</a><br>
+          <a href="mailto:hello@wanderlust.example">hello@wanderlust.example</a><br>
+          Bengaluru, India
+        </address>
+      </div>
+    </div>
+
+    <div class="container-wl footer-bottom">
+      <p>© 2026 Wanderlust. A portfolio project; this is not a real travel agency.</p>
+      <p><a href="style-guide.html" aria-current="page">Style guide</a></p>
+    </div>
+  </footer>
+  <!-- =================== END SHARED FOOTER =================== -->
 
   <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
 </body>

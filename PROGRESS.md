@@ -4,7 +4,7 @@
 > Updated at the end of every phase (and whenever a decision is made).
 
 **Last updated:** 2026-12-18
-**Current status:** Phase 1 ✅ complete. **Next up: Phase 2 (Home page + shared header/footer + first photos)**
+**Current status:** Phases 1–2 ✅ complete. **Next up: Phase 3 (Destinations page + Bali, Kerala, Ladakh detail pages)**
 **GitHub (public):** https://github.com/neerajnagala40-Hash/Portfolio-Project-1
 **Live site:** not deployed yet (Phase 6)
 
@@ -15,8 +15,8 @@
 | # | Phase | Status | Date |
 |---|---|---|---|
 | 1 | Design system in CSS + Gulp pipeline + README/guide started | ✅ Done | 2026-12-18 |
-| 2 | Home page + shared header/footer (+ first stock photos) | ⬜ Next | |
-| 3 | Destinations page + 3 detail pages (Bali, Kerala, Ladakh) | ⬜ | |
+| 2 | Home page + shared header/footer (+ first stock photos) | ✅ Done | 2026-12-18 |
+| 3 | Destinations page + 3 detail pages (Bali, Kerala, Ladakh) | ⬜ Next | |
 | 4 | Packages, About, Contact/Booking form (+ Bootstrap modal) | ⬜ | |
 | 5 | Responsiveness + accessibility pass (360/768/1024/1440, Lighthouse ≥ 90) | ⬜ | |
 | 6 | Deploy to Render as a static site from `dist/` | ⬜ | |
@@ -36,6 +36,10 @@
 | Repo | Named `Portfolio-Project-1`, **public** | User, 2026-12-18 |
 | Gulpfile format | `gulpfile.mjs` (gulp-imagemin v9 is ESM-only) | Technical necessity |
 | Fonts | System font stacks (no Google Fonts) | Claude, for speed and privacy |
+| Photo source | 5 Unsplash photos, sized via Unsplash URL parameters (1920×1080 hero, 1200×900 others) | Claude, 2026-12-18 (Pexels/Unsplash pages block automated credit lookups) |
+| Testimonial carousel | Manual only, **no auto-play** (WCAG 2.2.2) | Claude, 2026-12-18 |
+| Icons | Inline SVG, no icon library | Claude, 2026-12-18 |
+| Browser testing method | Headless Chrome screenshots; pages loaded in exact-width iframes for 360/768/1024 (headless has a ~500px minimum window) | Claude, 2026-12-18 (Chrome extension wasn't connected) |
 | npm audit warnings (37) | Accepted and documented. All are in gulp-imagemin's dev-only build tools; the forced fix is a breaking downgrade | Claude, documented in guide §8 |
 
 ---
@@ -44,12 +48,14 @@
 
 | File | What it is |
 |---|---|
-| `src/css/style.css` | Design system: tokens, base, typography, layout (Grid/Flex), buttons, cards, a11y helpers, animations + reduced motion |
-| `src/pages/style-guide.html` | Visual preview of the design system (the only page so far) |
-| `src/images/`, `src/js/` | Empty for now (`.gitkeep` placeholders) |
+| `src/css/style.css` | Sections 1–8: design system (Phase 1). Sections 9–14: header/nav, hero + stats, features/split/steps, testimonials, CTA banner, footer (Phase 2) |
+| `src/index.html` | **Home page**: sticky navbar, hero, stats strip, 3 featured destination cards, "Why Wanderlust" features, "How it works" steps, testimonials carousel, CTA banner, footer |
+| `src/pages/style-guide.html` | Visual preview of the design system, now with the shared header/footer and real photos |
+| `src/images/` | 5 photos: `hero-beach`, `bali-temple`, `kerala-houseboat`, `ladakh-road`, `travel-planning` (.jpg) |
+| `src/js/` | Empty (`.gitkeep`); Bootstrap's bundle covers the menu and carousel |
 | `gulpfile.mjs` | Build: `clean` → parallel(`html`, `css`, `js`, `images`, `vendor`); default task also watches |
 | `README.md` | Recruiter-facing (screenshots + live link still to add) |
-| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phase 1 content, 15 Q&As, 4 challenges logged |
+| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–2 content, 25 Q&As, 7 challenges logged |
 | `PROGRESS.md` | This file |
 | `CLAUDE.md` | Standing rules for the AI assistant (auto-read each session) |
 
@@ -63,7 +69,7 @@ npm install      # only needed on a fresh computer/clone
 npm start        # builds into dist/ and watches for changes (Ctrl + C to stop)
 ```
 
-Open `dist/pages/style-guide.html` in the browser (becomes `dist/index.html` from Phase 2 on).
+Open `dist/index.html` in the browser (style guide: `dist/pages/style-guide.html`, also linked in the footer).
 
 To continue with Claude Code: open it **inside the Portfolio Project 1 folder** and say *"Read PROGRESS.md and continue with the next phase."*
 
@@ -79,6 +85,14 @@ To continue with Claude Code: open it **inside the Portfolio Project 1 folder** 
 - Renamed folder `Project 1` → `Portfolio Project 1`; created the public GitHub repo and pushed.
 - Added this progress log and `CLAUDE.md`.
 
+### 2026-12-18: Session 2 (Phase 2)
+- Chose and downloaded 5 Unsplash photos (checked each one visually); imagemin saves ~40%.
+- Built the Home page and the shared header/footer; copied header/footer into the style guide with `../` paths.
+- Tested at 360/768/1024/1440. Fixed: heading orphan word (`text-wrap: balance`); hero invisible with reduced motion (delays not zeroed).
+- Interview guide: Phase 2 sections, challenges #5–7, Q16–Q25.
+
 **Open items / reminders for next session**
-- Phase 2: find and download stock photos (hero + Bali, Kerala, Ladakh + a few extras); add credits to README.
-- When Home exists, `index.html` goes in `src/` (root), and all other pages in `src/pages/`.
+- **Photographer names** for the 5 photos still need adding to README Credits. Open each link in the README table in a normal browser (the automated lookup was blocked).
+- Header/footer source of truth = `src/index.html`. For a new page in `pages/`, copy the blocks between the `SHARED HEADER` / `SHARED FOOTER` comments, change `index.html` → `../index.html` and `pages/x.html` → `x.html`, and move `aria-current="page"` to that page's link.
+- Phase 3 needs more photos: 3–4 gallery images each for Bali, Kerala and Ladakh.
+- Tablet (768px): the 3 featured cards show as 2 + 1. Acceptable for now; revisit in the Phase 5 responsiveness pass.

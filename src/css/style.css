@@ -17,6 +17,12 @@
      6. Cards
      7. Accessibility helpers
      8. Animations + reduced motion
+     9. Site header + navigation        (Phase 2)
+    10. Hero + stats strip              (Phase 2)
+    11. Features, split layout, steps   (Phase 2)
+    12. Testimonials carousel           (Phase 2)
+    13. Call-to-action banner           (Phase 2)
+    14. Site footer                     (Phase 2)
    ========================================================================== */
 
 
@@ -40,6 +46,7 @@
   --color-text-muted: #55626b;     /* secondary text on white: ~6.3:1 */
   --color-border: #e2ddd5;
   --color-focus: #b4531a;          /* focus ring = accent, visible on light and teal */
+  --color-ink: #0b2f33;            /* very dark teal for the footer. White on it: ~13:1 */
 
   /* --- Typography ---
      DECISION: system font stacks instead of a web font (e.g. Google Fonts).
@@ -145,6 +152,10 @@ h1, h2, h3, h4 {
   line-height: var(--line-height-tight);
   color: var(--color-text);
   margin-bottom: var(--space-4);
+  /* Spreads a heading's words evenly over its lines, so we never get a
+     single orphan word on the last line ("Travel slower. See / more.").
+     Older browsers ignore it and wrap normally: nothing breaks. */
+  text-wrap: balance;
 }
 
 h1 { font-size: var(--text-4xl); }
@@ -408,9 +419,421 @@ p { max-width: 65ch; }  /* ~65 characters per line is the comfortable reading wi
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    /* Delays must go too: with fill-mode "both", an element stays at
+       opacity 0 for the whole delay (found in Phase 2 testing). */
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
   html { scroll-behavior: auto; }
 }
+
+
+/* ==========================================================================
+   9. SITE HEADER + NAVIGATION
+   DECISION: Bootstrap's navbar provides the mobile "hamburger" menu
+   (collapse plugin) with keyboard and screen-reader support built in. We
+   only restyle it through its own --bs-navbar-* variables.
+   ========================================================================== */
+.site-header {
+  /* sticky = scrolls normally until it reaches the top, then stays there,
+     so the menu is always one tap away on long pages. */
+  position: sticky;
+  top: 0;
+  z-index: 1030;              /* Bootstrap's own layer for fixed/sticky bars */
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.site-header .navbar {
+  --bs-navbar-padding-y: var(--space-3);
+  --bs-navbar-color: var(--color-text);
+  --bs-navbar-hover-color: var(--color-primary);
+  --bs-navbar-active-color: var(--color-primary);
+  --bs-navbar-nav-link-padding-x: var(--space-3);
+}
+
+/* Bootstrap only lays out its own .container classes inside a navbar,
+   so our .container-wl needs the same flex rules to line up brand,
+   toggler and links on one row. */
+.site-header .container-wl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+.brand:hover { color: var(--color-primary-dark); }
+
+.brand__mark {
+  display: grid;
+  place-items: center;        /* centres the letter both ways in one line */
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: var(--text-base);
+}
+
+.site-header .nav-link { font-weight: 500; }
+
+/* The current page is underlined. Selecting on aria-current (instead of an
+   extra "active" class) means the accessibility attribute and the visual
+   style can never get out of sync. */
+.site-header .nav-link[aria-current="page"] {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.nav-cta { margin-block: var(--space-3); align-self: flex-start; }
+
+@media (min-width: 992px) {   /* Bootstrap's "lg": where the full menu appears */
+  .nav-cta { margin-block: 0; margin-left: var(--space-4); align-self: center; }
+}
+
+/* With a sticky header, jumping to an anchor (e.g. the skip link) would
+   hide the target underneath it; this leaves room above. */
+:target { scroll-margin-top: 6rem; }
+
+
+/* ==========================================================================
+   10. HERO + STATS STRIP
+   ========================================================================== */
+.hero {
+  position: relative;          /* the photo and overlay are positioned against this */
+  display: grid;
+  align-items: center;
+  min-height: min(85vh, 720px);
+  padding-block: var(--space-16);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.hero__img {
+  position: absolute;
+  inset: 0;                    /* shorthand for top/right/bottom/left: 0 */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* DECISION: a dark gradient sits between the photo and the text. Without
+   it, white text over a bright sky fails contrast; with it the text stays
+   readable whatever photo is used, while the right side stays brighter. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(8, 32, 36, 0.82) 0%, rgba(8, 32, 36, 0.55) 55%, rgba(8, 32, 36, 0.25) 100%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;                  /* above the ::after overlay */
+}
+
+.hero h1 { color: var(--color-white); max-width: 14ch; }
+
+.hero__lead {
+  font-size: var(--text-lg);
+  max-width: 48ch;
+  margin-bottom: var(--space-8);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.eyebrow--light { color: #ffd2b3; }  /* pale orange: readable on the dark overlay */
+
+/* Elements on dark backgrounds get a white focus ring, because the orange
+   ring would not stand out enough there (WCAG asks for 3:1). */
+.hero :focus-visible,
+.stats :focus-visible,
+.cta-banner :focus-visible,
+.site-footer :focus-visible { outline-color: var(--color-white); }
+
+.stats {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding-block: var(--space-8);
+}
+
+.stats__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* 2 x 2 on phones */
+  gap: var(--space-6);
+  margin-bottom: 0;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .stats__list { grid-template-columns: repeat(4, 1fr); }  /* one row of 4 */
+}
+
+.stats__item dt {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+.stats__item dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+
+/* ==========================================================================
+   11. FEATURES, SPLIT LAYOUT, STEPS
+   ========================================================================== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-6);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.feature {
+  padding: var(--space-6);
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.feature p { color: var(--color-text-muted); margin-bottom: 0; }
+
+.feature__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: var(--space-4);
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);   /* the SVG uses currentColor, so it turns teal */
+}
+
+/* Image + text side by side. Stacked on phones (one column), two columns
+   from tablets up. Grid lets us do this with one property change. */
+.split {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .split { grid-template-columns: 1fr 1fr; gap: var(--space-12); }
+}
+
+.split__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* DECISION: numbered circles drawn with a CSS counter, so the markup stays
+   a plain <ol> (which screen readers announce as "list, 3 items") while
+   looking custom. */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-8);
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding-left: 3.25rem;
+  margin-bottom: var(--space-6);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.15rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+
+/* ==========================================================================
+   12. TESTIMONIALS CAROUSEL
+   Bootstrap's carousel moves the slides; these rules restyle it and move
+   the arrows and dots into one row underneath the quote (by default they
+   sit on top of the slide, which overlaps the text on phones).
+   ========================================================================== */
+.testimonials {
+  --bs-carousel-indicator-active-bg: var(--color-primary);
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.testimonial {
+  margin: 0;
+  padding: var(--space-8) var(--space-6);
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.testimonial blockquote p {
+  margin-inline: auto;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: 1.5;
+}
+
+.testimonial figcaption {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: left;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.testimonial figcaption strong { color: var(--color-text); }
+
+.testimonial__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.testimonials__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+/* Undo Bootstrap's "absolute, full-height" arrows and give them a
+   44px round button: the minimum comfortable touch-target size. */
+.testimonials__controls .carousel-control-prev,
+.testimonials__controls .carousel-control-next {
+  position: static;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  opacity: 1;
+}
+.testimonials__controls .carousel-control-prev:hover,
+.testimonials__controls .carousel-control-next:hover { background-color: var(--color-primary-dark); }
+.testimonials__controls .carousel-control-prev-icon,
+.testimonials__controls .carousel-control-next-icon { width: 1.25rem; height: 1.25rem; }
+
+.testimonials__controls .carousel-indicators {
+  position: static;
+  margin: 0;
+}
+.testimonials__controls .carousel-indicators [data-bs-target] {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   13. CALL-TO-ACTION BANNER
+   ========================================================================== */
+.cta-banner {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding-block: var(--space-16);
+}
+
+.cta-banner__inner {
+  display: flex;
+  flex-wrap: wrap;             /* button drops under the text on phones */
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.cta-banner h2 { color: var(--color-white); margin-bottom: var(--space-2); }
+.cta-banner p { margin-bottom: 0; color: rgba(255, 255, 255, 0.9); }
+
+
+/* ==========================================================================
+   14. SITE FOOTER
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-ink);
+  color: rgba(255, 255, 255, 0.82);
+  padding-top: var(--space-16);
+  font-size: var(--text-sm);
+}
+
+.site-footer a { color: var(--color-white); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* Same auto-fit trick as the card grid: 1 column on phones, 2 on tablets,
+   4 on desktops, without writing media queries. */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-8);
+  padding-bottom: var(--space-12);
+}
+
+.brand--light { color: var(--color-white); }
+.brand--light .brand__mark { background-color: var(--color-accent); }
+.footer-about { margin-top: var(--space-3); }
+
+/* The footer column titles are real headings (h2) for screen-reader
+   navigation, but styled small so they don't compete with page content. */
+.footer-heading {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  margin-bottom: var(--space-4);
+}
+
+.footer-links { list-style: none; padding: 0; margin: 0; }
+.footer-links li { margin-bottom: var(--space-2); }
+
+.footer-contact { font-style: normal; line-height: 2; margin: 0; }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.footer-bottom p { margin: 0; }

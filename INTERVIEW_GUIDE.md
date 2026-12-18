@@ -3,7 +3,7 @@
 > The code shows **what** exists. This guide records **why**, what was left out, and the trade-offs, so every decision can be explained in an interview.
 > Written **alongside** the code. Each section grows phase by phase.
 
-**Progress:** Phase 1 ✅ · Phase 2 ⬜ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜ · Phase 7 ⬜
+**Progress:** Phase 1 ✅ · Phase 2 ✅ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜ · Phase 7 ⬜
 
 > **Adapted for a front-end project.** This site has no server, database or API, so sections 3, 4 and 7 cover what this project actually has: the layout/styling system, the HTML structure and forms, and the computer-science ideas underneath HTML/CSS/Gulp.
 
@@ -84,6 +84,20 @@ Base styles target phones (360px). `@media (min-width: 768px / 1024px / 1440px)`
 ### Components built in Phase 1
 `.container-wl`, `.section`, `.card-grid`, `.flex-row`, `.btn-*`, `.wl-card` (+ `__media`, `__body`, `__footer`), `.tag`, `.price`, `.eyebrow`, `.skip-link`, `.animate-fade-up`.
 
+### Components added in Phase 2 (Home page)
+| Component | Technique worth mentioning |
+|---|---|
+| `.site-header` (Bootstrap navbar) | `position: sticky` keeps the menu on screen; restyled only through `--bs-navbar-*` variables; current page styled with the `[aria-current="page"]` selector |
+| `.hero` | Real `<img>` with `object-fit: cover` plus a `::after` gradient overlay for text contrast; `min-height: min(85vh, 720px)` so it fills phones but never gets absurdly tall on big monitors |
+| `.stats` | A `<dl>` laid out with Grid: 2×2 on phones, 1×4 from 768px |
+| `.feature-grid` | Same `auto-fit/minmax` trick as the cards; inline SVG icons coloured with `currentColor` |
+| `.split` | One column on phones, `grid-template-columns: 1fr 1fr` from 768px |
+| `.steps` | A plain `<ol>` with numbered circles drawn by a **CSS counter** (`counter-reset` / `counter-increment` / `content: counter(step)`) |
+| `.testimonials` | Bootstrap carousel, restyled: arrows and dots moved into one row under the quote, 44px round buttons |
+| `.cta-banner`, `.site-footer` | Flexbox with `flex-wrap` (banner), `auto-fit` Grid (footer columns) |
+
+Global addition: `text-wrap: balance` on headings, which evens out line lengths (no single orphan word on the last line).
+
 Naming follows a light **BEM-style** convention (`block__element`, `block--modifier`). You can tell from the class name which component a piece belongs to.
 
 ---
@@ -95,6 +109,11 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 - **Every page** starts with `<!DOCTYPE html>`, `lang="en"` (screen readers pick the right pronunciation), and the `viewport` meta tag (without it phones zoom out to ~980px and media queries never fire).
 - **Landmarks:** `header`, `nav`, `main`, `footer`, `section` with `aria-labelledby` pointing at its heading.
 - **Skip link:** the first focusable element; it jumps keyboard users past the navigation.
+- **Header and footer are copied by hand** into every page between `SHARED HEADER` / `SHARED FOOTER` comments. Pages inside `pages/` use `../` paths; only `aria-current="page"` moves between pages.
+- **Navigation:** the main menu is a `<nav aria-label="Main navigation">`; the footer has two more `<nav>`s with their own labels so screen-reader users can tell them apart.
+- **Meaningful link text:** card buttons read "Details" visually but include `<span class="visually-hidden"> about Bali</span>`, because a screen reader's links list would otherwise show three identical "Details".
+- **Images:** every `<img>` has descriptive `alt`, explicit `width`/`height` (prevents layout shift), and `loading="lazy"` when below the fold. The hero image is instead preloaded with `<link rel="preload">` and `fetchpriority="high"`, since it is the Largest Contentful Paint element.
+- **Semantic choices on the Home page:** stats in a `<dl>` (term + description pairs), steps in an `<ol>` (order matters), reviews as `<figure>` + `<blockquote>` + `<figcaption>`, contact details in `<address>` with `tel:` / `mailto:` links.
 - _Booking form details (`pattern`, `required`, `type="email"`, `type="date"`, labels) are added in Phase 4._
 
 ---
@@ -112,6 +131,10 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 | `clamp()` for heading sizes | Separate font sizes per breakpoint | Smooth scaling, fewer media queries |
 | `gulpfile.mjs` (ES module) | `gulpfile.js` with `require` | gulp-imagemin v9 is ESM-only; `.mjs` makes just this file an ES module |
 | Delete `dist/` with Node's built-in `fs.rm` | The `del` npm package | Node core already does it; one less dependency |
+| Hero photo as an `<img>` + overlay | CSS `background-image` | Can have alt text, width/height and `fetchpriority`; the browser discovers it earlier |
+| Testimonial carousel **does not auto-play** | Bootstrap's default `data-bs-ride="carousel"` | Moving content is hard to read and fails WCAG 2.2.2 (Pause, Stop, Hide) without a pause control |
+| Inline SVG icons | Font Awesome / an icon font | No extra download; icons inherit text colour via `currentColor` |
+| Stock photos from Unsplash, cropped by URL parameters | Download originals and resize locally | Gets the right size (1920×1080 hero, 1200×900 cards) without an extra image tool; Gulp then compresses them a further ~40% |
 | `dist/` in `.gitignore` | Commit the built files | Generated files in Git cause noisy diffs and drift; Render rebuilds from source |
 
 ---
@@ -127,6 +150,7 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 | GitHub Pages | Not practised in the course; Render was |
 | Web fonts (Google Fonts) | Performance and privacy; system fonts look good and load instantly |
 | jQuery | Bootstrap 5 no longer needs it |
+| Icon library (Font Awesome, Bootstrap Icons) | Four icons don't justify a whole icon font; inline SVG is lighter |
 
 ---
 
@@ -154,6 +178,12 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 - Cards lift on `:focus-within` too, so keyboard users get the same feedback as mouse users.
 - Build verified: `npx gulp build` produced a valid `dist/`; a test PNG compressed by 99.7% and a JPG by 54%, both still valid images afterwards.
 
+**Done in Phase 2**
+- Home page screenshotted with headless Chrome at **360, 768, 1024 and 1440px**. No horizontal scrolling; menu collapses to a hamburger below 992px; stats go 2×2 → 1×4; split section stacks on phones.
+- Tested with `--force-prefers-reduced-motion`: found and fixed a bug where the hero text stayed invisible (Challenge #5).
+- White focus ring on dark sections (hero, stats, banner, footer), because the orange ring is below WCAG's 3:1 for focus indicators on dark teal.
+- Build verified: 5 photos compressed by 39.8% in total (540 kB saved); every CSS/JS/image URL returns 200 from a local server.
+
 **Coming:** Lighthouse audit (target ≥ 90 accessibility), keyboard-only walkthrough, tests at 360/768/1024/1440px (Phase 5); Render static-site deploy (Phase 6).
 
 **Security notes**
@@ -167,6 +197,8 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 |---|---|---|
 | Header/footer duplicated in every HTML file | Changing a nav link means editing ~9 files | Use a template system: a Gulp include step, EJS server-rendering, or a static site generator |
 | Booking form has no backend | Requests aren't actually delivered | Express endpoint + express-validator + Nodemailer, or store in MongoDB |
+| Nav links to Destinations/Packages/About/Contact/detail pages 404 for now | Only until Phases 3–4 build those pages | n/a |
+| Photos are single-size JPGs | Phones download the 1200px card image | `srcset`/`sizes` with 2–3 widths, plus WebP (Phase 5 candidate) |
 | Every destination page is hand-written HTML | 100 destinations = 100 files | Store destinations as data (JSON/MongoDB) and render one template per destination |
 
 ---
@@ -179,6 +211,9 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 | 2 | `npm install` reported 37 vulnerabilities | Old dependencies inside imagemin's binary-download helpers | Investigated: dev-only build tooling, not shipped to users. The forced fix is a breaking downgrade, so we documented the warnings and accepted them (see §8) |
 | 3 | Gulp 5 can corrupt images | Gulp 5 reads files as UTF-8 text by default, which mangles binary JPG/PNG bytes | Prevented by passing `{ encoding: false }` to `src()` for images; verified the output files are valid images |
 | 4 | Region tags ("Asia", "India") stretched across the whole card | The card body is a flex column, and flex children default to `align-items: stretch` | Added `align-self: flex-start` to `.tag` so it's only as wide as its text. Found while testing in the browser at 360px and 1440px |
+| 5 | With "Reduce motion" turned on, the hero heading, text and buttons were **invisible** | The reduced-motion rule shortened animations to 0.01ms but kept their `animation-delay` (0.1–0.3s). With `animation-fill-mode: both`, an element holds its *starting* keyframe (`opacity: 0`) during the delay | Added `animation-delay: 0s !important` to the reduced-motion block. Found by screenshotting with Chrome's `--force-prefers-reduced-motion` flag |
+| 6 | Headless Chrome screenshots at 360px came out cropped and wider than 360px | New headless Chrome enforces a minimum window width of about 500px, so the "360px" page was really laid out wider | Loaded the page inside an `<iframe>` exactly 360px (and 768/1024px) wide, which gives a true viewport width |
+| 7 | Couldn't look up photographer names automatically | Unsplash and Pexels block automated requests with a bot check | Kept the source link for each photo in the README and listed the names as a manual to-do. The Unsplash License doesn't require credit, but crediting is good practice |
 
 ---
 
@@ -230,3 +265,33 @@ I picked text/background pairs that meet WCAG AA's 4.5:1 contrast ratio for norm
 
 **Q15. Why is `dist/` not in Git?**
 It's generated output. Committing it causes noisy diffs and risks `dist` going out of sync with `src`. Render runs the build itself from source.
+
+**Q16. How did you share the header and footer across pages without a framework?**
+I copied them by hand, between clearly marked comments, into every page. Only `aria-current` and the `../` prefix change. It's simple and needs no extra tools. The cost is that a nav change means editing every page. At a larger scale I'd use a template include step or server-side rendering (see §9).
+
+**Q17. What does `aria-current="page"` do, and why style with it?**
+It tells screen readers "this link is the page you're on". I select on it in CSS (`.nav-link[aria-current="page"]`) instead of adding an `active` class. The visual state and the accessible state then come from one attribute and can't disagree.
+
+**Q18. How do you keep white text readable on a photo?**
+A gradient overlay (`::after` with semi-transparent dark teal) sits between the image and the text, darkest behind the text. Contrast then holds whatever the photo is.
+
+**Q19. Why did you turn off carousel auto-play?**
+Auto-advancing slides move text away before slow readers finish. Without a pause button, that fails WCAG 2.2.2. Visitors move between slides with the arrows and dots instead.
+
+**Q20. What is `loading="lazy"`, and why not on the hero image?**
+It delays downloading an image until the user scrolls near it, which saves data. The hero is visible immediately and is the Largest Contentful Paint element, so lazy-loading it would slow the page. Instead I preload it and give it `fetchpriority="high"`.
+
+**Q21. Why put `width` and `height` on images when CSS resizes them anyway?**
+The browser uses them to work out the aspect ratio and reserve space before the image downloads. Without them, text jumps down when each image arrives (Cumulative Layout Shift).
+
+**Q22. How are your numbered steps drawn?**
+With a CSS counter. `counter-reset: step` on the `<ol>`, `counter-increment: step` on each `<li>`, and `content: counter(step)` in a `::before` circle. The HTML stays a plain ordered list, so screen readers still announce "list, 3 items".
+
+**Q23. Tell me about a bug you found while testing.**
+The reduced-motion bug (Challenge #5). My rule shortened animations but left their delays. Because the animations used `fill-mode: both`, the hero stayed at `opacity: 0` during the delay. That was invisible for exactly the users the rule was meant to help. I found it by forcing the setting in headless Chrome, and fixed it by zeroing the delays as well.
+
+**Q24. Why do "Details" buttons contain hidden text?**
+Screen-reader users often pull up a list of all links on a page. Three links all called "Details" would be useless there. Bootstrap's `.visually-hidden` class adds "about Bali" for screen readers only, without changing the design.
+
+**Q25. What is `text-wrap: balance`?**
+A newer CSS property that spreads a heading's words evenly over its lines, so you don't get one orphan word on the last line. Browsers that don't support it simply wrap normally. That's progressive enhancement.

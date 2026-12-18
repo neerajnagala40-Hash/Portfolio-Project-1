@@ -2,7 +2,7 @@
 
 A multi-page, fully responsive and accessible travel agency website built with **pure HTML5, CSS3 and Bootstrap**, plus a **Gulp build pipeline** that optimises images and produces a deploy-ready `dist/` folder.
 
-> 🚧 **Status:** in progress. Phase 1 of 7 (design system + build pipeline) is complete.
+> 🚧 **Status:** in progress. Phases 1–2 of 7 are complete: design system, build pipeline, and the Home page with the shared header and footer.
 
 **Live site:** _coming in Phase 6 (Render)_
 
@@ -76,7 +76,17 @@ Portfolio Project 1/
 
 ## Credits
 
-Photos: free-licence stock photography from Unsplash / Pexels (full credits added with the images in Phase 2).
+All photos are free to use under the [Unsplash License](https://unsplash.com/license). Each was resized and cropped through Unsplash's image service, then compressed by the Gulp build.
+
+| File | Used for | Source |
+|---|---|---|
+| `hero-beach.jpg` | Home hero | [Unsplash photo-1507525428034-b723cf961d3e](https://images.unsplash.com/photo-1507525428034-b723cf961d3e) |
+| `bali-temple.jpg` | Bali card | [Unsplash photo-1537996194471-e657df975ab4](https://images.unsplash.com/photo-1537996194471-e657df975ab4) |
+| `kerala-houseboat.jpg` | Kerala card | [Unsplash photo-1602216056096-3b40cc0c9944](https://images.unsplash.com/photo-1602216056096-3b40cc0c9944) |
+| `ladakh-road.jpg` | Ladakh card | [Unsplash photo-1581793745862-99fde7fa73d2](https://images.unsplash.com/photo-1581793745862-99fde7fa73d2) |
+| `travel-planning.jpg` | "How it works" section | [Unsplash photo-1488646953014-85cb44e25828](https://images.unsplash.com/photo-1488646953014-85cb44e25828) |
+
+_Photographer names to be added (see PROGRESS.md open items)._
 
 ---
 
