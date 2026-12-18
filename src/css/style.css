@@ -1443,3 +1443,7 @@ code { color: var(--color-accent-dark); }
   background-clip: padding-box;
   margin-inline: 0;
 }
+
+/* 404 page: centred message with plenty of breathing room. */
+.not-found { text-align: center; min-height: 50vh; display: grid; place-content: center; justify-items: center; }
+.not-found .lead-text { margin-inline: auto; }

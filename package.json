@@ -1,7 +1,7 @@
 {
   "name": "portfolio-project-1",
   "version": "1.0.0",
-  "description": "Wanderlust: a responsive, accessible multi-page travel agency website built with HTML5, CSS3 and Bootstrap, with a Gulp build pipeline.",
+  "description": "Wanderlust: a responsive, accessible multi-page travel agency website built with HTML5, CSS3 and Bootstrap 5, with a Gulp build pipeline. Deployed on Render as a static site.",
   "scripts": {
     "build": "gulp build",
     "start": "gulp",
@@ -20,6 +20,6 @@
   },
   "private": true,
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   }
 }
