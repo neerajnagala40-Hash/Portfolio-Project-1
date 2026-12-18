@@ -4,7 +4,7 @@
 > Updated at the end of every phase (and whenever a decision is made).
 
 **Last updated:** 2026-12-18
-**Current status:** Phases 1–6 ✅ complete (deploy prepared; going live needs the owner's push + Render account). **Next up: Phase 7 (README screenshots, TESTING checklist, final guide)**
+**Current status:** All 7 phases ✅ complete and committed locally. **Next up (owner):** test with `TESTING.md` → push to GitHub → create the Render static site → add the live link to README.
 **Push policy:** Phases 3–7 are committed locally only; push to GitHub after the owner's final checks.
 **GitHub (public):** https://github.com/neerajnagala40-Hash/Portfolio-Project-1
 **Live site:** not deployed yet (Phase 6)
@@ -21,7 +21,7 @@
 | 4 | Packages, About, Contact/Booking form (+ Bootstrap modal) | ✅ Done (local commit) | 2026-12-18 |
 | 5 | Responsiveness + accessibility pass (360/768/1024/1440, Lighthouse ≥ 90) | ✅ Done (local commit): Lighthouse 100/100/100/100 on all pages | 2026-12-18 |
 | 6 | Deploy to Render as a static site from `dist/` | ✅ Prepared (local commit); owner creates the Render site after pushing | 2026-12-18 |
-| 7 | README (screenshots, live link) + INTERVIEW_GUIDE completed (all relevant Qs, each rated /5) | ⬜ Next | |
+| 7 | README (screenshots, live link) + INTERVIEW_GUIDE completed (all relevant Qs, each rated /5) | ✅ Done (local commit); live link added after deploy | 2026-12-18 |
 
 ---
 
@@ -75,9 +75,12 @@
 | `src/js/booking.js` | Pre-fill from URL, min date, character counter, validation + modal (only custom JS) |
 | `gulpfile.mjs` | Build: `clean` → parallel(`html`, `css`, `js`, `images`, `vendor`); default task also watches |
 | `README.md` | Recruiter-facing (screenshots + live link still to add) |
-| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–4 content, 57 Q&As (each rated for complexity out of 5), 21 challenges logged |
+| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–4 content, 60 Q&As (each rated for complexity out of 5), 21 challenges logged |
 | `PROGRESS.md` | This file |
 | `CLAUDE.md` | Standing rules for the AI assistant (auto-read each session) |
+| `TESTING.md` | Manual checklist for every feature (owner's final check) |
+| `docs/screenshots/` | 7 README screenshots (desktop + phone) |
+| `src/404.html` | Custom page-not-found (root-absolute paths) |
 
 ---
 
@@ -127,8 +130,13 @@ To continue with Claude Code: open it **inside the Portfolio Project 1 folder** 
 ### 2026-12-18: Session 2 (Phase 6)
 - Added 404 page and `.node-version`; rehearsed Render's build from a fresh clone (OK, ~15 s). Linux build of imagemin not verifiable locally (no Docker): check the first Render log.
 
+### 2026-12-18: Session 2 (Phase 7)
+- README finalised (screenshots, highlights, pages, Render settings); TESTING.md written; interview guide: 60 rated questions, 21 challenges.
+- Final regression: fresh build, 0 broken links, 36 layout checks, 22 form checks, keyboard checks, Lighthouse 100s.
+
 **Open items / reminders for next session**
-- **Photographer names** for the 5 photos still need adding to README Credits. Open each link in the README table in a normal browser (the automated lookup was blocked).
+- **Owner:** run through `TESTING.md`, then say "push": Claude pushes `main` (6 local commits since the last push).
+- **Owner:** create the Render Static Site (settings in README). Watch the first build log for the image step (Linux build not testable locally). Then send Claude the live URL to add to README.
+- Photographer names for the Unsplash photos (README Credits) are still to be added by hand.
 - Header/footer source of truth = `src/index.html`. For a new page in `pages/`, copy the blocks between the `SHARED HEADER` / `SHARED FOOTER` comments, change `index.html` → `../index.html` and `pages/x.html` → `x.html`, and move `aria-current="page"` to that page's link.
-- Phase 3 needs more photos: 3–4 gallery images each for Bali, Kerala and Ladakh.
 - Tablet (768px): the 3 featured cards show as 2 + 1. Kept (common pattern); listed in guide §9.

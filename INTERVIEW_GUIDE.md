@@ -3,7 +3,7 @@
 > The code shows **what** exists. This guide records **why**, what was left out, and the trade-offs, so every decision can be explained in an interview.
 > Written **alongside** the code. Each section grows phase by phase.
 
-**Progress:** Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ✅ · Phase 5 ✅ · Phase 6 ✅ · Phase 7 ⬜
+**Progress:** Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ✅ · Phase 5 ✅ · Phase 6 ✅ · Phase 7 ✅
 
 > **Adapted for a front-end project.** This site has no server, database or API, so sections 3, 4 and 7 cover what this project actually has: the layout/styling system, the HTML structure and forms, and the computer-science ideas underneath HTML/CSS/Gulp.
 
@@ -21,6 +21,10 @@
 1. Home → featured destination → destination detail page → "Book this trip" → Booking form → confirmation modal
 2. Home → Packages → compare tiers → Booking form (package pre-chosen in a dropdown)
 3. Any page → Destinations → jump to a region section → detail page
+4. Destinations → a "Tailor-made" trip → **Enquire** → booking form with that destination pre-selected
+5. Any broken or old address → custom 404 page → back to Home or Destinations
+
+**At a glance:** 9 pages + 404 · 47 optimised images · 1 stylesheet (~1,400 lines, 23 sections) · 1 small script (booking page only) · Lighthouse 100/100/100/100 on every page (mobile)
 
 ---
 
@@ -45,9 +49,11 @@
 | `src/404.html` | "Page not found", served by Render for any missing URL |
 | `src/pages/` | All other pages; one HTML file per page |
 | `src/css/style.css` | The whole design system + custom styles, in 8 labelled sections |
-| `src/js/` | Minimal custom JS (only where Bootstrap components need it) |
+| `src/js/booking.js` | The only custom JavaScript: booking-form pre-fill, validation feedback, confirmation modal (loaded on contact.html only) |
 | `src/images/` | Original photos (Gulp compresses them into `dist/images`) |
 | `gulpfile.mjs` | Build pipeline: `clean` → (`html`, `css`, `js`, `images`, `vendor` in parallel) |
+| `TESTING.md` | Manual checklist covering every feature |
+| `docs/screenshots/` | Images used in the README |
 | `dist/` | Generated output. **Not committed to Git**; Render builds it fresh on every deploy |
 
 **CSS load order (cascade architecture):** `bootstrap.min.css` loads first, then `style.css`. With equal specificity the later rule wins, so our styles override Bootstrap without `!important`.
@@ -301,6 +307,8 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 
 *(Grows every phase. No fixed number: any question that is genuinely relevant to this project gets added.)*
 
+**Question count by complexity:** 1/5: 0 · 2/5: 21 · 3/5: 30 · 4/5: 8 · 5/5: 1 · **Total: 60**
+
 **Complexity rating** (how hard the question is to answer well in an interview):
 
 | Rating | Meaning |
@@ -481,3 +489,12 @@ I rehearsed Render's steps locally: cloned the repo into an empty folder (so onl
 
 **Q57. How would you improve the deployment for a real business?** · *Complexity: 4/5*
 Add a custom domain, long-lived cache headers for images, CSS and JS (with versioned file names so updates still reach users), pull-request preview deploys so changes are reviewed on a real URL before merging, and an automated check in CI (HTML validation, link checking, Lighthouse budgets) that blocks merges when quality drops.
+
+**Q58. What was the hardest problem in this project?** · *Complexity: 3/5*
+The Bootstrap focus-ring override (Challenge #19). Lighthouse gave 100 for accessibility, yet keyboard users on nav links and buttons barely saw where they were. It taught me to test with the keyboard myself rather than trust a score, and to read *computed* styles to find out which rule actually wins in the cascade.
+
+**Q59. If you started again, what would you do differently?** · *Complexity: 4/5*
+Three things. (1) Check every colour token against **every** background it sits on from day one; two contrast fixes came late because I'd only checked one background. (2) Plan responsive image sizes from the start, instead of adding `srcset` after a Lighthouse audit. (3) With more than about 10 pages, I'd use a templating step for the shared header and footer, because hand-copying stops scaling. I'd present that as a deliberate trade-off for this size, not an oversight.
+
+**Q60. How did you test this project without a testing framework?** · *Complexity: 3/5*
+In layers. HTML5 validation rules do much of the checking in the browser itself. During development I scripted headless Chrome to check every page at 4 widths for overflow and broken images, every link and anchor, the form's 22 behaviours, and keyboard navigation. Then Lighthouse for performance, accessibility, best practices and SEO, and a manual checklist (`TESTING.md`) that anyone can follow. For a larger project I'd move those scripts into a proper end-to-end tool running in CI.

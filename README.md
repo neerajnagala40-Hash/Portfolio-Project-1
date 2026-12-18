@@ -2,9 +2,9 @@
 
 A multi-page, fully responsive and accessible travel agency website built with **pure HTML5, CSS3 and Bootstrap**, plus a **Gulp build pipeline** that optimises images and produces a deploy-ready `dist/` folder.
 
-> 🚧 **Status:** in progress. Phases 1–5 of 7 are complete: all 9 pages built and tested (Lighthouse 100 in every category).
+**Live site:** _link added after the first Render deploy_ · **Lighthouse (mobile):** 100 Performance · 100 Accessibility · 100 Best Practices · 100 SEO on every page
 
-**Live site:** _coming in Phase 6 (Render)_
+![Wanderlust home page on desktop](docs/screenshots/home-desktop.jpg)
 
 ---
 
@@ -17,7 +17,7 @@ Wanderlust is a fictional travel agency. Visitors can:
 - read a detailed page for **Bali, Kerala and Ladakh** (gallery, day-by-day itinerary, highlights, pricing)
 - compare **Budget, Standard and Premium** packages
 - learn about the team on the **About** page
-- send a booking request through an accessible, validated **Contact / Booking** form
+- send a booking request through an accessible, validated **Contact / Booking** form, pre-filled from whichever trip and package they clicked, with a confirmation modal
 
 ## Highlights
 
@@ -25,7 +25,10 @@ Wanderlust is a fictional travel agency. Visitors can:
 - **Design system with CSS custom properties**: colours, type scale, spacing, shadows and motion all defined once
 - **CSS Grid** for page layouts, **Flexbox** for components
 - **Accessible:** semantic landmarks, skip link, visible focus states, labelled form fields, WCAG AA colour contrast, and respects the `prefers-reduced-motion` setting
-- **Gulp pipeline:** `src/` → `dist/`, images compressed with `gulp-imagemin`, Bootstrap served from the project itself (no CDN)
+- **Fast:** responsive images (`srcset`/`sizes`), preloaded hero, no web fonts, zero layout shift (CLS 0), main image shown in ~1.5 s on simulated mobile
+- **Accessible beyond the score:** tested keyboard-only (skip link, menu, carousel, itinerary, form, modal focus); one `<h1>` and no skipped heading levels on every page; the carousel never auto-plays
+- **Almost no JavaScript:** native `<details>` for itineraries and FAQs, CSS `:has()` for form states; one small script (`booking.js`) on the booking page only
+- **Gulp pipeline:** `src/` → `dist/`, 47 images compressed by ~40% with `gulp-imagemin`, Bootstrap served from the project itself (no CDN)
 
 ## Tech stack
 
@@ -40,7 +43,27 @@ Wanderlust is a fictional travel agency. Visitors can:
 
 ## Screenshots
 
-_Added in Phase 7._
+| Destination detail page | Booking form confirmation |
+|---|---|
+| ![Bali detail page with highlights, itinerary and the sticky "Trip at a glance" box](docs/screenshots/detail-desktop.jpg) | ![Booking confirmation modal summarising the request](docs/screenshots/booking-modal.jpg) |
+
+| Destinations by region | Phone: home · menu · gallery |
+|---|---|
+| ![Destinations page with region jump links and cards](docs/screenshots/destinations-desktop.jpg) | <img src="docs/screenshots/home-mobile.jpg" width="31%" alt="Home page on a phone"> <img src="docs/screenshots/menu-mobile.jpg" width="31%" alt="Open mobile menu"> <img src="docs/screenshots/gallery-mobile.jpg" width="31%" alt="Ladakh photo gallery on a phone"> |
+
+## Pages
+
+| Page | What to look at |
+|---|---|
+| Home | Hero with overlay, stats, featured cards, features, "How it works" steps, testimonials carousel |
+| Destinations | 8 trips in 3 regions with sticky jump links |
+| Bali / Kerala / Ladakh | Breadcrumb, highlights, `<details>` itinerary, sticky summary box, grid-area gallery, price tiers |
+| Packages | Tier cards, comparison table (sticky first column on phones), price table, FAQ |
+| About | Story, values, team, timeline |
+| Contact | Booking form with HTML5 validation + Bootstrap modal |
+| 404 | Custom "page not found" |
+
+How I tested everything, step by step: **[TESTING.md](TESTING.md)**. Every design decision and trade-off: **[INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md)**.
 
 ## Run it locally
 
@@ -86,6 +109,8 @@ Portfolio Project 1/
 ├── package.json
 ├── README.md
 ├── INTERVIEW_GUIDE.md    ← design decisions, trade-offs and interview Q&A
+├── TESTING.md            ← manual test checklist for every feature
+├── docs/screenshots/     ← README images
 └── PROGRESS.md           ← phase checklist, decisions and session log
 ```
 
