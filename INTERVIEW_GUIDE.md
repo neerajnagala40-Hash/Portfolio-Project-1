@@ -3,7 +3,7 @@
 > The code shows **what** exists. This guide records **why**, what was left out, and the trade-offs, so every decision can be explained in an interview.
 > Written **alongside** the code. Each section grows phase by phase.
 
-**Progress:** Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ✅ · Phase 5 ✅ · Phase 6 ⬜ · Phase 7 ⬜
+**Progress:** Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ✅ · Phase 5 ✅ · Phase 6 ✅ · Phase 7 ⬜
 
 > **Adapted for a front-end project.** This site has no server, database or API, so sections 3, 4 and 7 cover what this project actually has: the layout/styling system, the HTML structure and forms, and the computer-science ideas underneath HTML/CSS/Gulp.
 
@@ -42,6 +42,7 @@
 | Path | Purpose |
 |---|---|
 | `src/index.html` | Home page (site entry point) |
+| `src/404.html` | "Page not found", served by Render for any missing URL |
 | `src/pages/` | All other pages; one HTML file per page |
 | `src/css/style.css` | The whole design system + custom styles, in 8 labelled sections |
 | `src/js/` | Minimal custom JS (only where Bootstrap components need it) |
@@ -242,7 +243,12 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 - **Form:** 22 automated checks (pre-fill, every validation rule, XSS-safe summary, modal focus trap and focus return, reset, tampered URLs).
 - **Responsive images:** every photo has a smaller copy (960px banners, 600px cards) offered through `srcset`/`sizes`; the preload hints use `imagesrcset`, so phones download roughly a quarter of the bytes.
 
-**Coming:** Render static-site deploy (Phase 6).
+**Deployment (Phase 6)**
+- **Render Static Site.** Build command `npm ci --include=dev && npm run build`, publish directory `dist`, Node 22 pinned in `.node-version`. Render rebuilds and redeploys on every push to `main`, serves over HTTPS from a CDN, and compresses text files.
+- **Why `npm ci`:** it installs exactly what `package-lock.json` records, so the server builds with the same versions I tested. `--include=dev` because Gulp and gulp-imagemin are devDependencies, which production installs can skip.
+- **Rehearsed before deploying:** fresh `git clone` → `npm ci --include=dev` → `npm run build` → 9 pages + 404 + 47 images in `dist/` (6.3 MB), in about 15 s.
+- **Custom 404:** Render serves `/404.html` for any missing URL. It uses root-absolute paths (`/css/style.css`) so it stays styled at any depth (tested at `/pages/old-trip.html`).
+- **Risk noted:** gulp-imagemin downloads OS-specific compressor binaries at install time. The build was verified on macOS only, so the first Render log should be checked for the image step.
 
 **Security notes**
 - `npm audit` reports 37 warnings. All of them are inside **gulp-imagemin's image-tool installers** (the build-time helpers that download the image compressors). They are `devDependencies`: they run only on the developer's machine or the build server, and **none of that code ships to visitors' browsers**. `npm audit fix --force` would downgrade gulp-imagemin to v7 (a breaking change), so we accepted the warnings and documented them.
@@ -460,3 +466,18 @@ Mobile-first CSS, then a script that loaded every page at 360, 768, 1024 and 144
 
 **Q52. What does WCAG say about the borders of form fields?** · *Complexity: 3/5*
 Criterion 1.4.11 (non-text contrast) asks for 3:1 between a control's boundary and its background, so people can see where the input is. My decorative border colour was about 1.3:1, so form fields got their own darker border (about 4:1) while cards kept the soft one.
+
+**Q53. How is the site deployed?** · *Complexity: 3/5*
+As a Render Static Site connected to the GitHub repo. On every push to `main`, Render clones the repo, runs `npm ci --include=dev && npm run build`, and publishes the `dist/` folder to its CDN with HTTPS. There's no server process to keep alive: just files. That's why a static site is fast and cheap to host.
+
+**Q54. Why does your 404 page use `/css/style.css` when every other page uses relative paths?** · *Complexity: 3/5*
+Render serves `404.html` for *any* missing URL, at that URL. If someone visits `/pages/old-trip.html`, a relative `css/style.css` would resolve to `/pages/css/style.css` and the page would be unstyled. A leading slash always starts from the site root. The other pages use relative paths so they also work when opened straight from the hard drive.
+
+**Q55. What's the difference between `npm install` and `npm ci`, and why `--include=dev`?** · *Complexity: 3/5*
+`npm ci` deletes `node_modules` and installs exactly the versions in `package-lock.json`, failing if the lock file and `package.json` disagree. It's reproducible, which is what you want on a build server. `npm install` may update the lock file. Gulp and gulp-imagemin are devDependencies (build tools, not shipped to visitors), and some hosts skip those when `NODE_ENV=production`, so `--include=dev` guarantees they're installed.
+
+**Q56. How did you make sure the deploy would work before deploying?** · *Complexity: 3/5*
+I rehearsed Render's steps locally: cloned the repo into an empty folder (so only committed files exist), ran the same build command, and checked the output. That catches "works on my machine" problems, like a file that exists locally but was never committed. One risk remains: gulp-imagemin downloads platform-specific binaries, so the Linux build is confirmed on the first deploy.
+
+**Q57. How would you improve the deployment for a real business?** · *Complexity: 4/5*
+Add a custom domain, long-lived cache headers for images, CSS and JS (with versioned file names so updates still reach users), pull-request preview deploys so changes are reviewed on a real URL before merging, and an automated check in CI (HTML validation, link checking, Lighthouse budgets) that blocks merges when quality drops.

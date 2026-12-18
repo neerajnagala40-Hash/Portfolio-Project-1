@@ -4,7 +4,7 @@
 > Updated at the end of every phase (and whenever a decision is made).
 
 **Last updated:** 2026-12-18
-**Current status:** Phases 1–5 ✅ complete. **Next up: Phase 6 (Render deploy prep)**
+**Current status:** Phases 1–6 ✅ complete (deploy prepared; going live needs the owner's push + Render account). **Next up: Phase 7 (README screenshots, TESTING checklist, final guide)**
 **Push policy:** Phases 3–7 are committed locally only; push to GitHub after the owner's final checks.
 **GitHub (public):** https://github.com/neerajnagala40-Hash/Portfolio-Project-1
 **Live site:** not deployed yet (Phase 6)
@@ -20,8 +20,8 @@
 | 3 | Destinations page + 3 detail pages (Bali, Kerala, Ladakh) | ✅ Done (local commit) | 2026-12-18 |
 | 4 | Packages, About, Contact/Booking form (+ Bootstrap modal) | ✅ Done (local commit) | 2026-12-18 |
 | 5 | Responsiveness + accessibility pass (360/768/1024/1440, Lighthouse ≥ 90) | ✅ Done (local commit): Lighthouse 100/100/100/100 on all pages | 2026-12-18 |
-| 6 | Deploy to Render as a static site from `dist/` | ⬜ Next | |
-| 7 | README (screenshots, live link) + INTERVIEW_GUIDE completed (all relevant Qs, each rated /5) | ⬜ | |
+| 6 | Deploy to Render as a static site from `dist/` | ✅ Prepared (local commit); owner creates the Render site after pushing | 2026-12-18 |
+| 7 | README (screenshots, live link) + INTERVIEW_GUIDE completed (all relevant Qs, each rated /5) | ⬜ Next | |
 
 ---
 
@@ -53,6 +53,8 @@
 | Responsive images | Each photo has a smaller copy (960/600/500px) via `srcset`/`sizes` | Claude, 2026-12-18 (Lighthouse) |
 | Focus ring | One rule + `--focus-ring` custom property, overriding Bootstrap's component focus glows | Claude, 2026-12-18 |
 | Lighthouse | Run with `npx lighthouse` as a one-off testing tool, not added to the project | Claude, 2026-12-18 |
+| Render settings | Static Site; build `npm ci --include=dev && npm run build`; publish `dist`; Node 22 via `.node-version` | Claude, 2026-12-18 |
+| 404 page | `src/404.html` with root-absolute paths (Render serves it for any missing URL) | Claude, 2026-12-18 |
 | npm audit warnings (37) | Accepted and documented. All are in gulp-imagemin's dev-only build tools; the forced fix is a breaking downgrade | Claude, documented in guide §8 |
 
 ---
@@ -73,7 +75,7 @@
 | `src/js/booking.js` | Pre-fill from URL, min date, character counter, validation + modal (only custom JS) |
 | `gulpfile.mjs` | Build: `clean` → parallel(`html`, `css`, `js`, `images`, `vendor`); default task also watches |
 | `README.md` | Recruiter-facing (screenshots + live link still to add) |
-| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–4 content, 52 Q&As (each rated for complexity out of 5), 21 challenges logged |
+| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–4 content, 57 Q&As (each rated for complexity out of 5), 21 challenges logged |
 | `PROGRESS.md` | This file |
 | `CLAUDE.md` | Standing rules for the AI assistant (auto-read each session) |
 
@@ -121,6 +123,9 @@ To continue with Claude Code: open it **inside the Portfolio Project 1 folder** 
 ### 2026-12-18: Session 2 (Phase 5)
 - 36 page × width checks; Lighthouse all pages 100/100/100/100 (mobile, gzip); keyboard-only test; heading order.
 - Fixed: eyebrow contrast, carousel dot size, favicon 404, responsive images, Bootstrap focus override, faint form borders.
+
+### 2026-12-18: Session 2 (Phase 6)
+- Added 404 page and `.node-version`; rehearsed Render's build from a fresh clone (OK, ~15 s). Linux build of imagemin not verifiable locally (no Docker): check the first Render log.
 
 **Open items / reminders for next session**
 - **Photographer names** for the 5 photos still need adding to README Credits. Open each link in the README table in a normal browser (the automated lookup was blocked).
