@@ -5,7 +5,6 @@
 
 **Last updated:** 2026-12-18
 **Current status:** All 7 phases ✅ complete, tested by the owner and pushed. Checkpoint branch `v1-live` created. Deployed on Render and verified live. **Project complete.**
-**Push policy:** Phases 3–7 are committed locally only; push to GitHub after the owner's final checks.
 **GitHub (public):** https://github.com/neerajnagala40-Hash/Portfolio-Project-1
 **Live site:** https://wanderlust-portfolio-project-1.onrender.com
 
@@ -55,7 +54,8 @@
 | Lighthouse | Run with `npx lighthouse` as a one-off testing tool, not added to the project | Claude, 2026-12-18 |
 | Render settings | Static Site; build `npm ci --include=dev && npm run build`; publish `dist`; Node 22 via `.node-version` | Claude, 2026-12-18 |
 | 404 page | `src/404.html` with root-absolute paths (Render serves it for any missing URL) | Claude, 2026-12-18 |
-| Version checkpoint | Branch `v1-live` on GitHub = the owner-tested v1 (commit 4a4680e). Keep it untouched; new work goes on `main` | User, 2026-12-18 |
+| Version checkpoint | Branch `v1-live` on GitHub = the final, live v1 (same commit as `main` at completion). Keep it untouched; new work goes on `main` | User, 2026-12-18 |
+| Photo credits | Source links only; photographer names not needed | User, 2026-12-18 |
 | npm audit warnings (37) | Accepted and documented. All are in gulp-imagemin's dev-only build tools; the forced fix is a breaking downgrade | Claude, documented in guide §8 |
 
 ---
@@ -75,7 +75,7 @@
 | `src/pages/contact.html` | Booking form (HTML5 validation) + contact details + confirmation modal |
 | `src/js/booking.js` | Pre-fill from URL, min date, character counter, validation + modal (only custom JS) |
 | `gulpfile.mjs` | Build: `clean` → parallel(`html`, `css`, `js`, `images`, `vendor`); default task also watches |
-| `README.md` | Recruiter-facing (screenshots + live link still to add) |
+| `README.md` | Recruiter-facing: live link, screenshots, tech stack, how to run |
 | `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–4 content, 60 Q&As (each rated for complexity out of 5), 21 challenges logged |
 | `PROGRESS.md` | This file |
 | `CLAUDE.md` | Standing rules for the AI assistant (auto-read each session) |
@@ -141,7 +141,9 @@ To continue with Claude Code: open it **inside the Portfolio Project 1 folder** 
 ### 2026-12-18: Session 2 (live)
 - Render Static Site created by the owner; first Linux build succeeded. Live at https://wanderlust-portfolio-project-1.onrender.com. Verified: pages 200, missing page 404, gzip on.
 
+### 2026-12-18: Session 2 (close)
+- Owner confirmed Project 1 complete. `v1-live` moved to the final `main` commit.
+
 **Open items / reminders for next session**
-- Photographer names for the Unsplash photos (README Credits) are still to be added by hand.
 - Header/footer source of truth = `src/index.html`. For a new page in `pages/`, copy the blocks between the `SHARED HEADER` / `SHARED FOOTER` comments, change `index.html` → `../index.html` and `pages/x.html` → `x.html`, and move `aria-current="page"` to that page's link.
 - Tablet (768px): the 3 featured cards show as 2 + 1. Kept (common pattern); listed in guide §9.
