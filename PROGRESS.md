@@ -20,7 +20,7 @@
 | 4 | Packages, About, Contact/Booking form (+ Bootstrap modal) | ⬜ | |
 | 5 | Responsiveness + accessibility pass (360/768/1024/1440, Lighthouse ≥ 90) | ⬜ | |
 | 6 | Deploy to Render as a static site from `dist/` | ⬜ | |
-| 7 | README (screenshots, live link) + INTERVIEW_GUIDE completed (30–40 Qs) | ⬜ | |
+| 7 | README (screenshots, live link) + INTERVIEW_GUIDE completed (all relevant Qs, each rated /5) | ⬜ | |
 
 ---
 
@@ -40,6 +40,7 @@
 | Testimonial carousel | Manual only, **no auto-play** (WCAG 2.2.2) | Claude, 2026-12-18 |
 | Icons | Inline SVG, no icon library | Claude, 2026-12-18 |
 | Browser testing method | Headless Chrome screenshots; pages loaded in exact-width iframes for 360/768/1024 (headless has a ~500px minimum window) | Claude, 2026-12-18 (Chrome extension wasn't connected) |
+| Interview questions | **No fixed count**: add every genuinely relevant question; rate each one's complexity 1–5 | User, 2026-12-18 |
 | npm audit warnings (37) | Accepted and documented. All are in gulp-imagemin's dev-only build tools; the forced fix is a breaking downgrade | Claude, documented in guide §8 |
 
 ---
@@ -55,7 +56,7 @@
 | `src/js/` | Empty (`.gitkeep`); Bootstrap's bundle covers the menu and carousel |
 | `gulpfile.mjs` | Build: `clean` → parallel(`html`, `css`, `js`, `images`, `vendor`); default task also watches |
 | `README.md` | Recruiter-facing (screenshots + live link still to add) |
-| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–2 content, 25 Q&As, 7 challenges logged |
+| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–2 content, 25 Q&As (each rated for complexity out of 5), 7 challenges logged |
 | `PROGRESS.md` | This file |
 | `CLAUDE.md` | Standing rules for the AI assistant (auto-read each session) |
 

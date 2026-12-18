@@ -219,79 +219,89 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 
 ## 11. Likely interview questions
 
-*(Grows every phase; target 30–40.)*
+*(Grows every phase. No fixed number: any question that is genuinely relevant to this project gets added.)*
 
-**Q1. Why did you build this without React?**
+**Complexity rating** (how hard the question is to answer well in an interview):
+
+| Rating | Meaning |
+|---|---|
+| 1/5 | Recall: a definition or a single fact |
+| 2/5 | Explain a choice: what I did and why |
+| 3/5 | Explain how it works, including a trade-off or an alternative |
+| 4/5 | Deeper mechanics, browser internals, or a debugging story with cause → fix |
+| 5/5 | Design under constraints: scaling, architecture, or weighing several competing trade-offs |
+
+**Q1. Why did you build this without React?** · *Complexity: 2/5*
 A static brochure site has no changing state for React to manage. Plain HTML/CSS loads faster (no JS bundle), works without JavaScript, and shows I understand the platform React sits on.
 
-**Q2. What are CSS custom properties and why use them over Sass variables?**
+**Q2. What are CSS custom properties and why use them over Sass variables?** · *Complexity: 3/5*
 They're variables native to CSS (`--color-primary: #0f5c63;`, read with `var(--color-primary)`). Unlike Sass variables, they exist in the browser at runtime: they cascade, can be changed in a media query, and can be read by Bootstrap's own variables. Sass variables vanish after compilation.
 
-**Q3. When do you use Grid vs Flexbox?**
+**Q3. When do you use Grid vs Flexbox?** · *Complexity: 2/5*
 Grid for two-dimensional layouts where rows and columns both matter (card grids, page sections). Flexbox for one-dimensional alignment inside components (a row of buttons, stacking a card's image, text and footer).
 
-**Q4. Explain `repeat(auto-fit, minmax(280px, 1fr))`.**
+**Q4. Explain `repeat(auto-fit, minmax(280px, 1fr))`.** · *Complexity: 3/5*
 Create as many columns as fit. Each is at least 280px and they share leftover space equally (`1fr`). On a phone that's one column, on a laptop three or four, with no media queries. I wrap 280px in `min(280px, 100%)` so it can't overflow on very narrow screens.
 
-**Q5. What does mobile-first mean in practice?**
+**Q5. What does mobile-first mean in practice?** · *Complexity: 2/5*
 Base CSS is written for the smallest screen, and `min-width` media queries add styles as space grows. Phones parse the fewest overrides, and it forces you to prioritise content.
 
-**Q6. How did you customise Bootstrap without fighting it?**
+**Q6. How did you customise Bootstrap without fighting it?** · *Complexity: 3/5*
 Load our stylesheet after Bootstrap, and set Bootstrap's own CSS variables (`--bs-body-bg`, `--bs-btn-bg`, ...) to our tokens. No `!important` needed, and components like the modal inherit the brand automatically.
 
-**Q7. Why install Bootstrap with npm rather than a CDN?**
+**Q7. Why install Bootstrap with npm rather than a CDN?** · *Complexity: 2/5*
 The version is pinned in `package.json`, the site doesn't depend on a third-party server, and the build copies only the two files we use.
 
-**Q8. What does your Gulp pipeline do?**
+**Q8. What does your Gulp pipeline do?** · *Complexity: 3/5*
 `build = series(cleanDist, parallel(copyHtml, copyCss, copyJs, optimiseImages, copyVendor))`. It deletes the old `dist/`, then at the same time copies HTML/CSS/JS, compresses images with imagemin and copies Bootstrap from `node_modules`. `npm start` also watches `src/` and rebuilds only what changed.
 
-**Q9. What's the difference between `series` and `parallel` in Gulp?**
+**Q9. What's the difference between `series` and `parallel` in Gulp?** · *Complexity: 2/5*
 `series` runs tasks one after another (needed when one depends on another, like cleaning before copying). `parallel` runs independent tasks at the same time, which is faster.
 
-**Q10. Why is your gulpfile `.mjs`?**
+**Q10. Why is your gulpfile `.mjs`?** · *Complexity: 3/5*
 gulp-imagemin v9 only ships as an ES module, so it must be `import`ed. The `.mjs` extension tells Node this one file is an ES module without converting the whole project.
 
-**Q11. How does your site respect users who are sensitive to motion?**
+**Q11. How does your site respect users who are sensitive to motion?** · *Complexity: 2/5*
 A `@media (prefers-reduced-motion: reduce)` block sets animation and transition durations to near-zero and turns off smooth scrolling. It reads the user's operating-system setting.
 
-**Q12. Why `:focus-visible` instead of `:focus`?**
+**Q12. Why `:focus-visible` instead of `:focus`?** · *Complexity: 2/5*
 `:focus-visible` shows the outline when the browser decides focus should be visible (keyboard navigation) but not after a mouse click. Keyboard users always see where they are without distracting mouse users.
 
-**Q13. Why do your cards use `aspect-ratio` on the image box?**
+**Q13. Why do your cards use `aspect-ratio` on the image box?** · *Complexity: 3/5*
 It reserves the image's space before the photo downloads, so content below doesn't jump. That reduces layout shift (CLS, a Core Web Vital).
 
-**Q14. How did you make sure your colours are accessible?**
+**Q14. How did you make sure your colours are accessible?** · *Complexity: 2/5*
 I picked text/background pairs that meet WCAG AA's 4.5:1 contrast ratio for normal text and noted the ratio next to each token. Phase 5 confirms them with Lighthouse.
 
-**Q15. Why is `dist/` not in Git?**
+**Q15. Why is `dist/` not in Git?** · *Complexity: 2/5*
 It's generated output. Committing it causes noisy diffs and risks `dist` going out of sync with `src`. Render runs the build itself from source.
 
-**Q16. How did you share the header and footer across pages without a framework?**
+**Q16. How did you share the header and footer across pages without a framework?** · *Complexity: 3/5*
 I copied them by hand, between clearly marked comments, into every page. Only `aria-current` and the `../` prefix change. It's simple and needs no extra tools. The cost is that a nav change means editing every page. At a larger scale I'd use a template include step or server-side rendering (see §9).
 
-**Q17. What does `aria-current="page"` do, and why style with it?**
+**Q17. What does `aria-current="page"` do, and why style with it?** · *Complexity: 2/5*
 It tells screen readers "this link is the page you're on". I select on it in CSS (`.nav-link[aria-current="page"]`) instead of adding an `active` class. The visual state and the accessible state then come from one attribute and can't disagree.
 
-**Q18. How do you keep white text readable on a photo?**
+**Q18. How do you keep white text readable on a photo?** · *Complexity: 2/5*
 A gradient overlay (`::after` with semi-transparent dark teal) sits between the image and the text, darkest behind the text. Contrast then holds whatever the photo is.
 
-**Q19. Why did you turn off carousel auto-play?**
+**Q19. Why did you turn off carousel auto-play?** · *Complexity: 2/5*
 Auto-advancing slides move text away before slow readers finish. Without a pause button, that fails WCAG 2.2.2. Visitors move between slides with the arrows and dots instead.
 
-**Q20. What is `loading="lazy"`, and why not on the hero image?**
+**Q20. What is `loading="lazy"`, and why not on the hero image?** · *Complexity: 4/5*
 It delays downloading an image until the user scrolls near it, which saves data. The hero is visible immediately and is the Largest Contentful Paint element, so lazy-loading it would slow the page. Instead I preload it and give it `fetchpriority="high"`.
 
-**Q21. Why put `width` and `height` on images when CSS resizes them anyway?**
+**Q21. Why put `width` and `height` on images when CSS resizes them anyway?** · *Complexity: 3/5*
 The browser uses them to work out the aspect ratio and reserve space before the image downloads. Without them, text jumps down when each image arrives (Cumulative Layout Shift).
 
-**Q22. How are your numbered steps drawn?**
+**Q22. How are your numbered steps drawn?** · *Complexity: 3/5*
 With a CSS counter. `counter-reset: step` on the `<ol>`, `counter-increment: step` on each `<li>`, and `content: counter(step)` in a `::before` circle. The HTML stays a plain ordered list, so screen readers still announce "list, 3 items".
 
-**Q23. Tell me about a bug you found while testing.**
+**Q23. Tell me about a bug you found while testing.** · *Complexity: 4/5*
 The reduced-motion bug (Challenge #5). My rule shortened animations but left their delays. Because the animations used `fill-mode: both`, the hero stayed at `opacity: 0` during the delay. That was invisible for exactly the users the rule was meant to help. I found it by forcing the setting in headless Chrome, and fixed it by zeroing the delays as well.
 
-**Q24. Why do "Details" buttons contain hidden text?**
+**Q24. Why do "Details" buttons contain hidden text?** · *Complexity: 2/5*
 Screen-reader users often pull up a list of all links on a page. Three links all called "Details" would be useless there. Bootstrap's `.visually-hidden` class adds "about Bali" for screen readers only, without changing the design.
 
-**Q25. What is `text-wrap: balance`?**
+**Q25. What is `text-wrap: balance`?** · *Complexity: 2/5*
 A newer CSS property that spreads a heading's words evenly over its lines, so you don't get one orphan word on the last line. Browsers that don't support it simply wrap normally. That's progressive enhancement.
