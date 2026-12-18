@@ -4,7 +4,7 @@
 > Updated at the end of every phase (and whenever a decision is made).
 
 **Last updated:** 2026-12-18
-**Current status:** All 7 phases ✅ complete and committed locally. **Next up (owner):** test with `TESTING.md` → push to GitHub → create the Render static site → add the live link to README.
+**Current status:** All 7 phases ✅ complete, tested by the owner and pushed. Checkpoint branch `v1-live` created. **Next up:** create the Render static site → add the live link to README.
 **Push policy:** Phases 3–7 are committed locally only; push to GitHub after the owner's final checks.
 **GitHub (public):** https://github.com/neerajnagala40-Hash/Portfolio-Project-1
 **Live site:** not deployed yet (Phase 6)
@@ -55,6 +55,7 @@
 | Lighthouse | Run with `npx lighthouse` as a one-off testing tool, not added to the project | Claude, 2026-12-18 |
 | Render settings | Static Site; build `npm ci --include=dev && npm run build`; publish `dist`; Node 22 via `.node-version` | Claude, 2026-12-18 |
 | 404 page | `src/404.html` with root-absolute paths (Render serves it for any missing URL) | Claude, 2026-12-18 |
+| Version checkpoint | Branch `v1-live` on GitHub = the owner-tested v1 (commit 4a4680e). Keep it untouched; new work goes on `main` | User, 2026-12-18 |
 | npm audit warnings (37) | Accepted and documented. All are in gulp-imagemin's dev-only build tools; the forced fix is a breaking downgrade | Claude, documented in guide §8 |
 
 ---
@@ -134,8 +135,10 @@ To continue with Claude Code: open it **inside the Portfolio Project 1 folder** 
 - README finalised (screenshots, highlights, pages, Render settings); TESTING.md written; interview guide: 60 rated questions, 21 challenges.
 - Final regression: fresh build, 0 broken links, 36 layout checks, 22 form checks, keyboard checks, Lighthouse 100s.
 
+### 2026-12-18: Session 2 (release)
+- Owner tested the site with TESTING.md: approved. Pushed 6 commits to `main`; created and pushed branch `v1-live` as the v1 checkpoint.
+
 **Open items / reminders for next session**
-- **Owner:** run through `TESTING.md`, then say "push": Claude pushes `main` (6 local commits since the last push).
 - **Owner:** create the Render Static Site (settings in README). Watch the first build log for the image step (Linux build not testable locally). Then send Claude the live URL to add to README.
 - Photographer names for the Unsplash photos (README Credits) are still to be added by hand.
 - Header/footer source of truth = `src/index.html`. For a new page in `pages/`, copy the blocks between the `SHARED HEADER` / `SHARED FOOTER` comments, change `index.html` → `../index.html` and `pages/x.html` → `x.html`, and move `aria-current="page"` to that page's link.
