@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a trip | Wanderlust</title>
+  <meta name="description" content="Send Wanderlust a booking request: choose a destination, package, dates and group size, and we'll reply within 24 hours with a full plan.">
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===================== SHARED HEADER =====================
+       DECISION: copied by hand into every page (no include plugin), so the
+       project stays within course tools. If you change a link here, change
+       it on every page. Only "aria-current" and the relative paths differ
+       between pages (pages inside /pages use "../" to reach the root). -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container-wl">
+        <a class="navbar-brand brand" href="../index.html">
+          <span class="brand__mark" aria-hidden="true">W</span>
+          Wanderlust
+        </a>
+        <!-- Bootstrap's collapse plugin opens/closes the menu on phones.
+             aria-controls/aria-expanded tell screen readers what the button
+             does and whether the menu is open (Bootstrap updates it). -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <!-- aria-current="page" marks the page you are on: screen readers
+                 announce it, and the CSS uses it to underline the link. -->
+            <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+            <li class="nav-item"><a class="nav-link" href="packages.html">Packages</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html" aria-current="page">Contact</a></li>
+          </ul>
+          <a class="btn btn-accent btn-sm nav-cta" href="contact.html">Book a trip</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- =================== END SHARED HEADER =================== -->
+
+  <main id="main">
+
+    <!-- No photo here: the form is the star of this page, and a lighter
+         page loads faster for people about to book. -->
+    <section class="page-banner page-banner--plain" aria-labelledby="page-title">
+      <div class="page-banner__content container-wl">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="../index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Book a trip</li>
+          </ol>
+        </nav>
+        <h1 id="page-title">Book a trip</h1>
+        <p>Tell us where and when. We'll reply within 24 hours with a full day-by-day plan.</p>
+      </div>
+    </section>
+
+    <div class="section">
+      <div class="container-wl detail-layout">
+        <section aria-labelledby="form-title">
+          <h2 id="form-title">Booking request</h2>
+          <p class="form-note">Fields marked <span class="required-mark" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+
+          <!-- DECISION: "novalidate" switches off the browser's own pop-up
+               bubbles, but the HTML5 rules (required, type="email", pattern,
+               min/max) still run. Our script asks the browser
+               "checkValidity()" and then shows Bootstrap's styled messages
+               under each field instead, which look the same in every browser
+               and are announced by screen readers. Without JavaScript, the
+               form still has its HTML5 rules. -->
+          <form id="booking-form" class="booking-form needs-validation" action="#" method="post" novalidate>
+
+            <div class="form-grid">
+              <div>
+                <label class="form-label" for="name">Full name <span class="required-mark" aria-hidden="true">*</span></label>
+                <!-- autocomplete lets the browser fill in saved details -->
+                <input class="form-control" type="text" id="name" name="name" required minlength="2" maxlength="80"
+                       autocomplete="name" aria-describedby="name-error">
+                <div class="invalid-feedback" id="name-error">Please enter your name (at least 2 letters).</div>
+              </div>
+
+              <div>
+                <label class="form-label" for="email">Email <span class="required-mark" aria-hidden="true">*</span></label>
+                <input class="form-control" type="email" id="email" name="email" required autocomplete="email"
+                       aria-describedby="email-error">
+                <div class="invalid-feedback" id="email-error">Please enter a valid email address, like name@example.com.</div>
+              </div>
+
+              <div>
+                <label class="form-label" for="phone">Phone (optional)</label>
+                <!-- pattern = a regular expression the value must match:
+                     an optional +91, then a 10-digit Indian mobile number
+                     starting with 6, 7, 8 or 9 (one space or dash allowed
+                     in the middle, as people often type "98765 43210"). -->
+                <input class="form-control" type="tel" id="phone" name="phone" autocomplete="tel"
+                       pattern="(\+91[\s\-]?)?[6-9][0-9]{4}[\s\-]?[0-9]{5}" aria-describedby="phone-hint phone-error">
+                <div class="form-text" id="phone-hint">10-digit mobile number, e.g. 98765 43210</div>
+                <div class="invalid-feedback" id="phone-error">Please enter a 10-digit mobile number starting with 6–9.</div>
+              </div>
+
+              <div>
+                <label class="form-label" for="trip">Destination <span class="required-mark" aria-hidden="true">*</span></label>
+                <select class="form-select" id="trip" name="trip" required aria-describedby="trip-error">
+                  <option value="">Choose a destination…</option>
+                  <option value="bali">Bali</option>
+                  <option value="kerala">Kerala</option>
+                  <option value="ladakh">Ladakh</option>
+                  <option value="rajasthan">Rajasthan</option>
+                  <option value="amritsar">Amritsar</option>
+                  <option value="thailand">Thailand</option>
+                  <option value="vietnam">Vietnam</option>
+                  <option value="maldives">Maldives</option>
+                  <option value="custom">Not sure yet: help me choose</option>
+                </select>
+                <div class="invalid-feedback" id="trip-error">Please choose a destination.</div>
+              </div>
+
+              <div>
+                <label class="form-label" for="date">Preferred start date <span class="required-mark" aria-hidden="true">*</span></label>
+                <!-- type="date" gives a calendar picker on every modern
+                     browser and phone. "min" is set to today by our script,
+                     so past dates can't be chosen. -->
+                <input class="form-control" type="date" id="date" name="date" required aria-describedby="date-error">
+                <div class="invalid-feedback" id="date-error">Please choose a start date from today onwards.</div>
+              </div>
+
+              <div>
+                <label class="form-label" for="travellers">Travellers <span class="required-mark" aria-hidden="true">*</span></label>
+                <input class="form-control" type="number" id="travellers" name="travellers" value="2" min="1" max="12" step="1"
+                       required inputmode="numeric" aria-describedby="travellers-error">
+                <div class="invalid-feedback" id="travellers-error">Groups can be from 1 to 12 travellers.</div>
+              </div>
+            </div>
+
+            <!-- A group of radio buttons belongs in a <fieldset> with a
+                 <legend>: a screen reader reads the legend ("Package") before
+                 each option, so "Standard" is never heard out of context. -->
+            <fieldset class="package-choice" aria-describedby="package-error">
+              <legend class="form-label">Package <span class="required-mark" aria-hidden="true">*</span></legend>
+              <div class="package-options">
+                <div class="form-check package-option">
+                  <input class="form-check-input" type="radio" name="package" id="pkg-budget" value="budget" required>
+                  <label class="form-check-label" for="pkg-budget"><strong>Budget</strong><span>Guesthouses, shared transfers</span></label>
+                </div>
+                <div class="form-check package-option">
+                  <input class="form-check-input" type="radio" name="package" id="pkg-standard" value="standard" required>
+                  <label class="form-check-label" for="pkg-standard"><strong>Standard</strong><span>Boutique hotels, private transfers</span></label>
+                </div>
+                <div class="form-check package-option">
+                  <input class="form-check-input" type="radio" name="package" id="pkg-premium" value="premium" required>
+                  <label class="form-check-label" for="pkg-premium"><strong>Premium</strong><span>5★ stays, private car and guide</span></label>
+                </div>
+              </div>
+              <div class="invalid-feedback" id="package-error">Please choose a package.</div>
+            </fieldset>
+
+            <div class="mb-4">
+              <label class="form-label" for="message">Anything we should know? (optional)</label>
+              <textarea class="form-control" id="message" name="message" rows="4" maxlength="500"
+                        aria-describedby="message-count"></textarea>
+              <!-- aria-live="polite": screen readers announce the updated
+                   count when the user pauses, without interrupting typing. -->
+              <div class="form-text" id="message-count" aria-live="polite">500 characters left</div>
+            </div>
+
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+              <label class="form-check-label" for="consent">I agree to Wanderlust contacting me about this request. <span class="required-mark" aria-hidden="true">*</span></label>
+              <div class="invalid-feedback" id="consent-error">Please tick this box so we can reply to you.</div>
+            </div>
+
+            <button class="btn btn-accent btn-lg" type="submit">Send booking request</button>
+          </form>
+        </section>
+
+        <aside class="glance" aria-labelledby="contact-title">
+          <h2 id="contact-title">Talk to a human</h2>
+          <address class="contact-list">
+            <p><strong>Phone</strong><br><a href="tel:+918000000000">+91 80000 00000</a></p>
+            <p><strong>Email</strong><br><a href="mailto:hello@wanderlust.example">hello@wanderlust.example</a></p>
+            <p><strong>Office</strong><br>2nd floor, 14 Church Street<br>Bengaluru 560001, India</p>
+          </address>
+          <h3 class="h6">Office hours</h3>
+          <dl>
+            <dt>Mon – Fri</dt><dd>9:00 – 19:00</dd>
+            <dt>Saturday</dt><dd>10:00 – 16:00</dd>
+            <dt>On-trip support</dt><dd>24/7</dd>
+          </dl>
+          <p class="small text-body-secondary mb-0">This is a portfolio project. No request is actually sent.</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ===== CONFIRMATION MODAL (Bootstrap) =====
+         Hidden until the form is valid and submitted. Bootstrap's modal
+         plugin moves keyboard focus into the dialog, traps Tab inside it,
+         closes on Esc, and returns focus to the submit button afterwards.
+         aria-labelledby gives the dialog its accessible name. -->
+    <div class="modal fade" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="confirm-title">Request received!</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>Thank you, <strong data-summary="name"></strong>. Here's what you asked for:</p>
+            <dl class="summary-list">
+              <dt>Destination</dt><dd data-summary="trip"></dd>
+              <dt>Package</dt><dd data-summary="package"></dd>
+              <dt>Start date</dt><dd data-summary="date"></dd>
+              <dt>Travellers</dt><dd data-summary="travellers"></dd>
+            </dl>
+            <p class="mb-0">We'll email <strong data-summary="email"></strong> within 24 hours with a full plan.</p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-outline-brand" href="destinations.html">Keep browsing</a>
+            <button type="button" class="btn btn-brand" data-bs-dismiss="modal">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== SHARED FOOTER =====================
+       Copied by hand into every page, like the header. -->
+  <footer class="site-footer">
+    <div class="container-wl footer-grid">
+      <div>
+        <a class="brand brand--light" href="../index.html">
+          <span class="brand__mark" aria-hidden="true">W</span>
+          Wanderlust
+        </a>
+        <p class="footer-about">Small-group and private trips to Bali, Kerala and Ladakh, guided by locals since 2014.</p>
+      </div>
+
+      <!-- Each link group is its own <nav> with a label, so screen-reader
+           users can tell the footer menus apart from the main menu. -->
+      <nav aria-label="Footer: explore">
+        <h2 class="footer-heading">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Book a trip</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Footer: popular trips">
+        <h2 class="footer-heading">Popular trips</h2>
+        <ul class="footer-links">
+          <li><a href="bali.html">Bali</a></li>
+          <li><a href="kerala.html">Kerala</a></li>
+          <li><a href="ladakh.html">Ladakh</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-heading">Get in touch</h2>
+        <!-- <address> is for the contact details of the page's owner.
+             tel: and mailto: links open the phone dialler / email app. -->
+        <address class="footer-contact">
+          <a href="tel:+918000000000">+91 80000 00000</a><br>
+          <a href="mailto:hello@wanderlust.example">hello@wanderlust.example</a><br>
+          Bengaluru, India
+        </address>
+      </div>
+    </div>
+
+    <div class="container-wl footer-bottom">
+      <p>© 2026 Wanderlust. A portfolio project; this is not a real travel agency.</p>
+      <p><a href="style-guide.html">Style guide</a></p>
+    </div>
+  </footer>
+  <!-- =================== END SHARED FOOTER =================== -->
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <!-- Our only custom script, loaded on this page only. -->
+  <script src="../js/booking.js"></script>
+</body>
+</html>

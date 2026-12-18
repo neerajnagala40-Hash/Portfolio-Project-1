@@ -3,7 +3,7 @@
 > The code shows **what** exists. This guide records **why**, what was left out, and the trade-offs, so every decision can be explained in an interview.
 > Written **alongside** the code. Each section grows phase by phase.
 
-**Progress:** Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜ · Phase 7 ⬜
+**Progress:** Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ✅ · Phase 5 ⬜ · Phase 6 ⬜ · Phase 7 ⬜
 
 > **Adapted for a front-end project.** This site has no server, database or API, so sections 3, 4 and 7 cover what this project actually has: the layout/styling system, the HTML structure and forms, and the computer-science ideas underneath HTML/CSS/Gulp.
 
@@ -108,6 +108,15 @@ Base styles target phones (360px). `@media (min-width: 768px / 1024px / 1440px)`
 | `.gallery` | `grid-template-areas` ("big a" / "big b"), rearranged per breakpoint; captions with credits overlaid on a gradient |
 | `.tier-grid` / `.tier` | Featured tier with a badge positioned with `translate(-50%, -50%)`; buttons aligned with `margin-top: auto` |
 
+### Components added in Phase 4 (Packages, About, Contact)
+| Component | Technique worth mentioning |
+|---|---|
+| `.compare-table` | Real `<table>` with `<caption>`, `<th scope>`; Standard column tinted with `td:nth-child(3)`; inside `.table-responsive` so it scrolls sideways on phones, with a **sticky first column** and a swipe hint shown only below 768px |
+| `.team-card` | Initials avatars instead of stock portraits (the team is fictional) |
+| `.timeline` | `<ol>` with the line drawn by `border-left` and dots by `::before`, centred with `calc()` |
+| `.booking-form` | Two-column `.form-grid` from 768px; package radios as selectable boxes styled with `:has(:checked)`; darker validation colours via `--bs-form-invalid-color` |
+| Confirmation modal | Bootstrap modal (focus trap, Esc to close), filled by `booking.js` |
+
 Global addition: `text-wrap: balance` on headings, which evens out line lengths (no single orphan word on the last line).
 
 Naming follows a light **BEM-style** convention (`block__element`, `block--modifier`). You can tell from the class name which component a piece belongs to.
@@ -131,7 +140,22 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 - **Itinerary days** are `<details>` elements: the browser makes them keyboard- and screen-reader-accessible (announced as "collapsed/expanded"), and in Chrome, find-in-page can even open a closed day to reveal a match.
 - **Gallery** photos are `<figure>` + `<figcaption>`, and the caption carries the photo credit.
 - **Booking links** carry data in the URL query string (`contact.html?trip=bali&package=standard`); the booking form reads it in Phase 4.
-- _Booking form details (`pattern`, `required`, `type="email"`, `type="date"`, labels) are added in Phase 4._
+### The booking form (contact.html)
+| Field | HTML5 rules | Why |
+|---|---|---|
+| Full name | `required minlength="2" maxlength="80" autocomplete="name"` | Autocomplete lets browsers fill it in |
+| Email | `type="email" required` | Browser checks the format and shows an email keyboard on phones |
+| Phone (optional) | `type="tel" pattern="(\+91[\s\-]?)?[6-9][0-9]{4}[\s\-]?[0-9]{5}"` | Indian mobile numbers, with or without +91 and one space |
+| Destination | `<select required>` with an empty first option | The empty option makes "not chosen yet" invalid |
+| Start date | `type="date" required`, `min` set to today by JS | Calendar picker on every device; no past dates |
+| Travellers | `type="number" min="1" max="12" inputmode="numeric"` | Matches the 12-person group limit |
+| Package | 3 radios in a `<fieldset>` + `<legend>`, `required` | The legend gives every option its context for screen readers |
+| Message | `<textarea maxlength="500">` + live counter (`aria-live="polite"`) | Counter is announced without interrupting typing |
+| Consent | `type="checkbox" required` | Explicit permission to reply |
+
+- Every field has a visible `<label for>`; every error message is linked with `aria-describedby`; invalid fields get `aria-invalid="true"`.
+- `novalidate` on the form turns off the browser's inconsistent pop-up bubbles; the rules still run through `checkValidity()`, and Bootstrap's styled messages appear instead.
+- **How data flows:** detail page link `contact.html?trip=bali&package=standard` → `URLSearchParams` reads it → values are accepted only if they match a real option → summary shown in the modal with `textContent`.
 
 ---
 
@@ -152,6 +176,11 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 | `<details>`/`<summary>` for the itinerary | Bootstrap accordion | Works with zero JS, accessible by default, less markup; Bootstrap's accordion needs its JS plugin and extra ARIA wiring |
 | In-page anchor links for regions | A JavaScript filter that hides cards | No JS, works with JS disabled, every region has a shareable URL (`destinations.html#india`) |
 | Ladakh photos from **Wikimedia Commons** (CC BY) | Unsplash only | No Unsplash Ladakh photo could be found and checked (Unsplash blocks automated lookups). Commons' API returns the exact author and licence, so the credit is guaranteed correct. Only CC BY licences (credit required, no share-alike) were used |
+| One small script (`booking.js`), only on contact.html | A site-wide `main.js` | The other pages need no JS beyond Bootstrap's bundle, so they don't download or run any |
+| `novalidate` + `checkValidity()` + Bootstrap styles | The browser's default validation bubbles | Bubbles look different in every browser, vanish quickly and can't be styled; ours stay visible under each field |
+| Confirmation in a Bootstrap modal | Redirect to a "thank you" page | No server to redirect from; the modal gives instant feedback and keeps the visitor's place |
+| `textContent` for the summary | `innerHTML` | Prevents XSS: typed text is never parsed as HTML |
+| Initials avatars for the team | Stock photos of people | The team is fictional; presenting real people's photos as staff would mislead |
 | Testimonial carousel **does not auto-play** | Bootstrap's default `data-bs-ride="carousel"` | Moving content is hard to read and fails WCAG 2.2.2 (Pause, Stop, Hide) without a pause control |
 | Inline SVG icons | Font Awesome / an icon font | No extra download; icons inherit text colour via `currentColor` |
 | Stock photos from Unsplash, cropped by URL parameters | Download originals and resize locally | Gets the right size (1920×1080 hero, 1200×900 cards) without an extra image tool; Gulp then compresses them a further ~40% |
@@ -216,7 +245,7 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 | Limitation | Impact | How I'd fix it at scale |
 |---|---|---|
 | Header/footer duplicated in every HTML file | Changing a nav link means editing ~9 files | Use a template system: a Gulp include step, EJS server-rendering, or a static site generator |
-| Booking form has no backend | Requests aren't actually delivered | Express endpoint + express-validator + Nodemailer, or store in MongoDB |
+| Booking form has no backend | Requests aren't actually delivered (the page says so) | Express endpoint that **re-validates on the server** (client checks can be bypassed), then Nodemailer or MongoDB; add rate limiting and a honeypot field against spam |
 | Nav links to Destinations/Packages/About/Contact/detail pages 404 for now | Only until Phases 3–4 build those pages | n/a |
 | Non-featured destinations (Rajasthan, Amritsar, Thailand, Vietnam, Maldives) have no detail page | Their "Enquire" button goes straight to the booking form | Data-driven template (one detail page fed by JSON) |
 | Photos are single-size JPGs | Phones download the 1200px card image | `srcset`/`sizes` with 2–3 widths, plus WebP (Phase 5 candidate) |
@@ -238,6 +267,10 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 | 8 | Ladakh gallery photos came out **330px wide** instead of 1200–1920px | Wikimedia's thumbnail service rounds requested widths to standard steps, so my "replace 320px in the URL" rule never matched the real `330px` URL | Replaced the number with a pattern match (`/\d+px-/`) and checked the real pixel size of every downloaded image with `sips` |
 | 9 | On the Destinations page, the **single Maldives card stretched across the whole row** | `repeat(auto-fit, minmax(280px, 1fr))` collapses empty columns and hands their space to the cards that exist; with one card, that card gets all of it | Capped cards inside region sections at `max-width: 26rem`. (Alternative: `auto-fill` keeps empty columns, but leaves a gap on rows of 3) |
 | 10 | I first reached for `!important` to colour a card's meta line | A general rule (`.wl-card__body p`) was more specific than the new class | Removed `!important` and wrote `.wl-card__body .card-meta`, which wins by specificity. `!important` would make future overrides harder |
+| 11 | The "Please choose a package" error never appeared | Bootstrap shows `.invalid-feedback` only when it is a **sibling after** the invalid input (`:invalid ~ .invalid-feedback`). For the radio group, the message sits after the whole group, not after an input | `.was-validated .package-choice:has(:invalid) .invalid-feedback { display: block; }`. Found by testing an empty submit |
+| 12 | Bootstrap's default error red was borderline for contrast on our sand background | `#dc3545` is about 4.5:1 there, and its green is lower | Set `--bs-form-invalid-color: #b02a37` and `--bs-form-valid-color: #146c43` on the form |
+| 13 | After closing the modal, keyboard focus was lost (it went back to the top of the page) | Bootstrap returns focus automatically only when the modal is opened by a `data-bs-toggle` button. Ours is opened from JavaScript | In the `hidden.bs.modal` handler, focus the submit button explicitly. Verified with an automated keyboard test (Esc → focus on submit) |
+| 14 | On phones, the comparison tables showed only two columns and gave no clue there was more | `.table-responsive` scrolls sideways, but nothing tells the user | A "Swipe sideways" hint (phones only) plus a sticky first column, so row labels stay visible while scrolling |
 
 ---
 
@@ -350,3 +383,36 @@ A `::before` box with only its right and bottom borders, rotated 45°, looks lik
 
 **Q32. What is a breadcrumb, and how did you make it accessible?** · *Complexity: 2/5*
 It's the "Home / Destinations / Bali" trail that shows where a page sits in the site. It's a `<nav aria-label="Breadcrumb">` containing an `<ol>`, because the order matters, with `aria-current="page"` on the last item. The "/" separators are drawn by CSS, so screen readers don't read out slashes.
+
+**Q33. Walk me through how your booking form validates input.** · *Complexity: 3/5*
+The rules are plain HTML5: `required`, `type="email"`, `pattern`, `min`/`max`. The form has `novalidate`, so the browser doesn't show its own pop-ups. On submit, my script calls `form.checkValidity()`, adds Bootstrap's `was-validated` class (which reveals the styled error message under each invalid field), sets `aria-invalid`, and moves focus to the first invalid field. Only if everything passes does it fill and open the confirmation modal.
+
+**Q34. Why did you use `textContent` instead of `innerHTML` for the summary?** · *Complexity: 3/5*
+Anything the visitor types is untrusted. With `innerHTML`, typing `<img src=x onerror=alert(1)>` as a name would create a real element and run code. That's cross-site scripting (XSS). `textContent` always inserts plain text. I tested exactly that input: the modal shows the characters, and no element is created.
+
+**Q35. How does the "Book Standard" button on the Bali page pre-select the form?** · *Complexity: 3/5*
+The link is `contact.html?trip=bali&package=standard`. On load, `URLSearchParams` reads both values. I only apply a value if an `<option>` or radio with that exact value exists (using `CSS.escape` when building the selector), so a tampered URL can't break the page. The form then works like it was filled by hand.
+
+**Q36. Why did you build today's date by hand instead of using `toISOString()`?** · *Complexity: 4/5*
+`<input type="date">` expects `YYYY-MM-DD` in the user's **local** time. `toISOString()` returns UTC. India is UTC+5:30, so between midnight and 5:30 a.m. IST the UTC date is still yesterday, and the form would allow a past date. Building the string from `getFullYear()`, `getMonth() + 1` and `getDate()` (padded with `padStart`) uses local time.
+
+**Q37. How accessible is your modal?** · *Complexity: 4/5*
+Bootstrap's modal moves focus into the dialog, traps Tab inside it, closes on Esc, and hides the page behind it from screen readers. It's named by `aria-labelledby` pointing at its heading. One gap I found in testing: Bootstrap only returns focus to the trigger when the modal is opened by a `data-bs-toggle` button, and mine is opened from code. So I return focus to the submit button in the `hidden.bs.modal` event.
+
+**Q38. Why are the package radios inside a `<fieldset>`?** · *Complexity: 2/5*
+A `<fieldset>` with a `<legend>` groups related controls. Screen readers announce the legend ("Package") together with each option, so "Standard, radio button" isn't heard out of context. It also lets one `required` cover the whole group.
+
+**Q39. What is `:has()` and where did you use it?** · *Complexity: 3/5*
+`:has()` selects an element based on what it contains: a "parent selector". `.package-option:has(:checked)` highlights the box whose radio is selected, and `.package-choice:has(:invalid)` shows the group's error message. Both work with no JavaScript. It's supported in all current major browsers. In older ones, the highlight simply doesn't appear and the form still works.
+
+**Q40. Why a `<table>` for the package comparison, and how did you make it work on phones?** · *Complexity: 3/5*
+It's genuinely tabular data (features × packages), so a table gives screen readers row and column headers (`<th scope>`) for every cell. Faking it with divs would lose that. On phones, Bootstrap's `.table-responsive` wrapper scrolls the table sideways instead of breaking the page, the first column is `position: sticky; left: 0` so row labels stay visible, and a hint tells people to swipe.
+
+**Q41. The form doesn't send anything. How would you make it real?** · *Complexity: 5/5*
+I'd add an Express endpoint that receives the POST and **validates again on the server**, because client-side checks can be bypassed with DevTools or curl. Then it would either email the team (Nodemailer) or store the request in MongoDB and email a confirmation. For production: rate limiting and a honeypot field against spam bots, CSRF protection if there were sessions, HTTPS only, and the request details logged without sensitive data. The static site would move from a Render static site to a Render web service.
+
+**Q42. Why does the team section use initials instead of photos?** · *Complexity: 2/5*
+The team is fictional. Using stock photos of real people as if they were staff would be misleading. Initials avatars are honest, lightweight (no image download), and still give each card a visual anchor.
+
+**Q43. Why does only the Contact page load your JavaScript file?** · *Complexity: 2/5*
+It's the only page that needs it. Every other page uses just Bootstrap's bundle (for the menu and carousel). Loading `booking.js` site-wide would mean downloading and running code that does nothing on those pages.

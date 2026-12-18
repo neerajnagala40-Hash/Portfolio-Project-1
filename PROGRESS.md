@@ -4,7 +4,7 @@
 > Updated at the end of every phase (and whenever a decision is made).
 
 **Last updated:** 2026-12-18
-**Current status:** Phases 1–3 ✅ complete. **Next up: Phase 4 (Packages, About, Contact/Booking form + modal)**
+**Current status:** Phases 1–4 ✅ complete. **Next up: Phase 5 (responsiveness + accessibility pass, Lighthouse)**
 **Push policy:** Phases 3–7 are committed locally only; push to GitHub after the owner's final checks.
 **GitHub (public):** https://github.com/neerajnagala40-Hash/Portfolio-Project-1
 **Live site:** not deployed yet (Phase 6)
@@ -18,8 +18,8 @@
 | 1 | Design system in CSS + Gulp pipeline + README/guide started | ✅ Done | 2026-12-18 |
 | 2 | Home page + shared header/footer (+ first stock photos) | ✅ Done | 2026-12-18 |
 | 3 | Destinations page + 3 detail pages (Bali, Kerala, Ladakh) | ✅ Done (local commit) | 2026-12-18 |
-| 4 | Packages, About, Contact/Booking form (+ Bootstrap modal) | ⬜ Next | |
-| 5 | Responsiveness + accessibility pass (360/768/1024/1440, Lighthouse ≥ 90) | ⬜ | |
+| 4 | Packages, About, Contact/Booking form (+ Bootstrap modal) | ✅ Done (local commit) | 2026-12-18 |
+| 5 | Responsiveness + accessibility pass (360/768/1024/1440, Lighthouse ≥ 90) | ⬜ Next | |
 | 6 | Deploy to Render as a static site from `dist/` | ⬜ | |
 | 7 | README (screenshots, live link) + INTERVIEW_GUIDE completed (all relevant Qs, each rated /5) | ⬜ | |
 
@@ -48,6 +48,8 @@
 | Destinations | 8 destinations in 3 regions; only Bali/Kerala/Ladakh have detail pages, the rest link to the booking form ("Enquire") | Claude, 2026-12-18 |
 | Itinerary | Native `<details>`, not Bootstrap accordion | Claude, 2026-12-18 |
 | Booking links | Pass `?trip=...&package=...` to `contact.html` for the form to pre-fill | Claude, 2026-12-18 |
+| Custom JS | One file, `src/js/booking.js`, loaded only on contact.html | Claude, 2026-12-18 |
+| Team photos | Initials avatars (team is fictional) | Claude, 2026-12-18 |
 | npm audit warnings (37) | Accepted and documented. All are in gulp-imagemin's dev-only build tools; the forced fix is a breaking downgrade | Claude, documented in guide §8 |
 
 ---
@@ -62,10 +64,13 @@
 | `src/pages/destinations.html` | 8 destinations in 3 regions with sticky jump links |
 | `src/pages/bali.html`, `kerala.html`, `ladakh.html` | Detail pages: banner + breadcrumb, overview, highlights, day-by-day itinerary, sticky "at a glance" box, gallery, 3 price tiers |
 | `src/images/` | 23 photos (20 Unsplash, 3 Wikimedia Commons); full list in README Credits |
-| `src/js/` | Empty (`.gitkeep`); Bootstrap's bundle covers the menu and carousel |
+| `src/pages/packages.html` | 3 tiers, comparison table, prices-by-destination table, FAQ |
+| `src/pages/about.html` | Story, stats, values, team (initials), timeline |
+| `src/pages/contact.html` | Booking form (HTML5 validation) + contact details + confirmation modal |
+| `src/js/booking.js` | Pre-fill from URL, min date, character counter, validation + modal (only custom JS) |
 | `gulpfile.mjs` | Build: `clean` → parallel(`html`, `css`, `js`, `images`, `vendor`); default task also watches |
 | `README.md` | Recruiter-facing (screenshots + live link still to add) |
-| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–3 content, 32 Q&As (each rated for complexity out of 5), 10 challenges logged |
+| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–4 content, 43 Q&As (each rated for complexity out of 5), 14 challenges logged |
 | `PROGRESS.md` | This file |
 | `CLAUDE.md` | Standing rules for the AI assistant (auto-read each session) |
 
@@ -105,6 +110,10 @@ To continue with Claude Code: open it **inside the Portfolio Project 1 folder** 
 - Owner asked for autonomous completion of Phases 3–7 with local commits only.
 - Photos: 15 more from Unsplash (checked on contact sheets); Ladakh from Wikimedia Commons (CC BY) with exact credits.
 - Built Destinations + Bali/Kerala/Ladakh pages. Fixed: Commons 330px thumbnails, stretched single card, removed an `!important`.
+
+### 2026-12-18: Session 2 (Phase 4)
+- Built Packages, About, Contact + booking.js. Automated browser test of the form: 22/22 checks pass (prefill, validation, XSS, modal focus, reset).
+- Fixed: radio-group error not showing, validation colour contrast, focus return after modal, phone tables.
 
 **Open items / reminders for next session**
 - **Photographer names** for the 5 photos still need adding to README Credits. Open each link in the README table in a normal browser (the automated lookup was blocked).

@@ -29,6 +29,9 @@
     18. Itinerary (details/summary)     (Phase 3)
     19. Photo gallery                   (Phase 3)
     20. Price tiers                     (Phase 3)
+    21. Tables (packages)               (Phase 4)
+    22. Team cards + timeline (about)   (Phase 4)
+    23. Booking form + modal            (Phase 4)
    ========================================================================== */
 
 
@@ -1185,3 +1188,211 @@ p { max-width: 65ch; }  /* ~65 characters per line is the comfortable reading wi
    across the whole row (auto-fit gives empty space to existing columns).
    Capping each card keeps them the same size as cards in fuller rows. */
 .region-section .card-grid > * { max-width: 26rem; }
+
+
+/* ==========================================================================
+   21. TABLES (Packages page)
+   Bootstrap's .table gives spacing and borders; we recolour it through its
+   own variables and highlight the recommended "Standard" column.
+   ========================================================================== */
+.table-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.compare-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--color-text);
+  margin-bottom: 0;
+  min-width: 600px;            /* below this the wrapper scrolls sideways */
+}
+
+.compare-table th,
+.compare-table td { padding: var(--space-4); vertical-align: middle; }
+.compare-table thead th {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  border-bottom: 2px solid var(--color-primary);
+}
+.compare-table tbody th { font-weight: 600; }
+.compare-table td { text-align: center; color: var(--color-text-muted); }
+.compare-table thead th:not(:first-child) { text-align: center; }
+
+/* Tint the whole "Standard" column: the header has .is-featured, and the
+   3rd cell of every body row is the same column. */
+.compare-table .is-featured,
+.compare-table tbody td:nth-child(3) { background-color: var(--color-primary-light); }
+
+.price-table td { font-weight: 600; color: var(--color-text); }
+.table-sub { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--color-text-muted); }
+
+.faq { max-width: 860px; }
+
+
+/* ==========================================================================
+   22. TEAM CARDS + TIMELINE (About page)
+   ========================================================================== */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-card {
+  padding: var(--space-8) var(--space-6);
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+.team-card p { margin-inline: auto; color: var(--color-text-muted); }
+.team-card h3 { margin-bottom: var(--space-1); }
+.team-card .team-card__role {
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* DECISION: initials instead of portrait photos. The team is fictional,
+   and stock photos of real people presented as staff would be misleading. */
+.team-card__avatar {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto var(--space-4);
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+}
+
+/* Vertical timeline: a line drawn with the list's left border, and a dot
+   per event drawn with ::before. */
+.timeline {
+  list-style: none;
+  margin: var(--space-8) 0 0;
+  padding: 0 0 0 var(--space-8);
+  border-left: 3px solid var(--color-primary);
+}
+.timeline li { position: relative; padding-bottom: var(--space-8); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-8) - 0.6rem);   /* centre the dot on the line */
+  top: 0.3rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  border: 3px solid var(--color-primary-light);
+}
+.timeline__year { font-family: var(--font-heading); font-size: var(--text-xl); font-weight: 700; color: var(--color-primary); }
+.timeline p { margin: var(--space-1) 0 0; }
+
+
+/* ==========================================================================
+   23. BOOKING FORM + MODAL
+   ========================================================================== */
+.booking-form {
+  /* DECISION: Bootstrap's default validation red (#dc3545) only just
+     reaches 4.5:1 on our sand background, and its green is below it. Darker
+     shades keep error and success text comfortably readable (WCAG AA). */
+  --bs-form-invalid-color: #b02a37;
+  --bs-form-invalid-border-color: #b02a37;
+  --bs-form-valid-color: #146c43;
+  --bs-form-valid-border-color: #146c43;
+}
+
+/* Two columns of fields from tablet size, one on phones. */
+.form-grid {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+@media (min-width: 768px) {
+  .form-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.form-label { font-weight: 600; }
+.required-mark { color: var(--color-accent-dark); }
+.form-note { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+/* Brand-coloured focus and checked states for Bootstrap's inputs. */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.25rem rgba(15, 92, 99, 0.25);
+}
+.form-check-input:checked { background-color: var(--color-primary); border-color: var(--color-primary); }
+
+/* Package radios shown as three selectable boxes. */
+.package-choice { margin-bottom: var(--space-6); }
+.package-options {
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 768px) {
+  .package-options { grid-template-columns: repeat(3, 1fr); }
+}
+
+.package-option {
+  position: relative;
+  margin: 0;
+  padding: var(--space-4) var(--space-4) var(--space-4) 2.75rem;
+  background-color: var(--color-white);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--speed-fast) ease;
+}
+.package-option .form-check-input { margin-left: -1.75rem; }
+.package-option label { cursor: pointer; }
+.package-option label span { display: block; font-size: var(--text-sm); color: var(--color-text-muted); }
+
+/* :has() styles the box based on its radio, with no JavaScript needed. */
+.package-option:has(:checked) { border-color: var(--color-primary); background-color: var(--color-primary-light); }
+
+/* Bootstrap only shows an error message when it comes right after the
+   invalid input (input ~ .invalid-feedback). For the radio group the
+   message sits after the whole group, so we show it with :has() instead. */
+.was-validated .package-choice:has(:invalid) .invalid-feedback { display: block; }
+
+.contact-list p { margin-bottom: var(--space-4); }
+
+.summary-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-4);
+  background-color: var(--color-primary-light);
+  border-radius: var(--radius-sm);
+}
+.summary-list dt { color: var(--color-text-muted); font-weight: 500; }
+.summary-list dd { margin: 0; font-weight: 600; }
+
+.modal { --bs-modal-border-radius: var(--radius-lg); }
+
+/* On phones the tables scroll sideways. Two helpers make that obvious:
+   a hint line (hidden from 768px, where the whole table fits), and a
+   first column that stays pinned while the rest scrolls under it. */
+.table-hint { font-size: var(--text-sm); color: var(--color-text-muted); }
+@media (min-width: 768px) {
+  .table-hint { display: none; }
+}
+.compare-table tbody th,
+.compare-table thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--color-white);   /* covers cells scrolling underneath */
+  box-shadow: inset -1px 0 0 var(--color-border);
+}
