@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bali Essentials: 7 days / 6 nights in Bali | Wanderlust</title>
   <meta name="description" content="Seven days in Bali: lake temples, rice terraces, Nusa Penida's cliffs and a sunset fire dance, with a local guide. From ₹54,999.">
+  <!-- SVG favicon: one tiny file that stays sharp at every size. -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="preload" as="image" href="../images/bali-tanah-lot.jpg">
+  <link rel="preload" as="image" href="../images/bali-tanah-lot.jpg"
+        imagesrcset="../images/bali-tanah-lot-960.jpg 960w, ../images/bali-tanah-lot.jpg 1920w" imagesizes="100vw">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -51,7 +54,9 @@
 
     <!-- Page banner: photo + overlay + breadcrumb trail -->
     <section class="page-banner" aria-labelledby="page-title">
-      <img class="page-banner__img" src="../images/bali-tanah-lot.jpg" width="1920" height="1080" alt="A Balinese sea temple on a rocky outcrop, silhouetted against the setting sun" fetchpriority="high">
+      <img class="page-banner__img" src="../images/bali-tanah-lot.jpg"
+           srcset="../images/bali-tanah-lot-960.jpg 960w, ../images/bali-tanah-lot.jpg 1920w"
+           sizes="100vw" width="1920" height="1080" alt="A Balinese sea temple on a rocky outcrop, silhouetted against the setting sun" fetchpriority="high">
       <div class="page-banner__content container-wl">
         <!-- A breadcrumb is a <nav> with an ordered list: it shows where this
              page sits in the site, and the last item is the current page. -->
@@ -149,15 +154,21 @@
         <h2 id="gallery-title">Gallery</h2>
         <div class="gallery">
           <figure>
-            <img src="../images/bali-rice-terraces.jpg" width="1200" height="900" loading="lazy" alt="Terraced rice fields on a hillside, framed by palm trees">
+            <img src="../images/bali-rice-terraces.jpg"
+           srcset="../images/bali-rice-terraces-600.jpg 600w, ../images/bali-rice-terraces.jpg 1200w"
+           sizes="(min-width: 768px) 60vw, 100vw" width="1200" height="900" loading="lazy" alt="Terraced rice fields on a hillside, framed by palm trees">
             <figcaption>Rice terraces near Ubud<small>Photo: <a href="https://unsplash.com/license">Unsplash</a></small></figcaption>
           </figure>
           <figure>
-            <img src="../images/bali-nusa-penida.jpg" width="1200" height="900" loading="lazy" alt="Turquoise water and white sand at the foot of tall limestone cliffs on Nusa Penida">
+            <img src="../images/bali-nusa-penida.jpg"
+           srcset="../images/bali-nusa-penida-600.jpg 600w, ../images/bali-nusa-penida.jpg 1200w"
+           sizes="(min-width: 768px) 30vw, 50vw" width="1200" height="900" loading="lazy" alt="Turquoise water and white sand at the foot of tall limestone cliffs on Nusa Penida">
             <figcaption>Diamond Beach, Nusa Penida<small>Photo: <a href="https://unsplash.com/license">Unsplash</a></small></figcaption>
           </figure>
           <figure>
-            <img src="../images/bali-temple.jpg" width="1200" height="900" loading="lazy" alt="Pura Ulun Danu temple's tiered roof reflected in Lake Bratan">
+            <img src="../images/bali-temple.jpg"
+           srcset="../images/bali-temple-600.jpg 600w, ../images/bali-temple.jpg 1200w"
+           sizes="(min-width: 768px) 30vw, 50vw" width="1200" height="900" loading="lazy" alt="Pura Ulun Danu temple's tiered roof reflected in Lake Bratan">
             <figcaption>Pura Ulun Danu Bratan<small>Photo: <a href="https://unsplash.com/license">Unsplash</a></small></figcaption>
           </figure>
         </div>

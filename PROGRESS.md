@@ -4,7 +4,7 @@
 > Updated at the end of every phase (and whenever a decision is made).
 
 **Last updated:** 2026-12-18
-**Current status:** Phases 1–4 ✅ complete. **Next up: Phase 5 (responsiveness + accessibility pass, Lighthouse)**
+**Current status:** Phases 1–5 ✅ complete. **Next up: Phase 6 (Render deploy prep)**
 **Push policy:** Phases 3–7 are committed locally only; push to GitHub after the owner's final checks.
 **GitHub (public):** https://github.com/neerajnagala40-Hash/Portfolio-Project-1
 **Live site:** not deployed yet (Phase 6)
@@ -19,8 +19,8 @@
 | 2 | Home page + shared header/footer (+ first stock photos) | ✅ Done | 2026-12-18 |
 | 3 | Destinations page + 3 detail pages (Bali, Kerala, Ladakh) | ✅ Done (local commit) | 2026-12-18 |
 | 4 | Packages, About, Contact/Booking form (+ Bootstrap modal) | ✅ Done (local commit) | 2026-12-18 |
-| 5 | Responsiveness + accessibility pass (360/768/1024/1440, Lighthouse ≥ 90) | ⬜ Next | |
-| 6 | Deploy to Render as a static site from `dist/` | ⬜ | |
+| 5 | Responsiveness + accessibility pass (360/768/1024/1440, Lighthouse ≥ 90) | ✅ Done (local commit): Lighthouse 100/100/100/100 on all pages | 2026-12-18 |
+| 6 | Deploy to Render as a static site from `dist/` | ⬜ Next | |
 | 7 | README (screenshots, live link) + INTERVIEW_GUIDE completed (all relevant Qs, each rated /5) | ⬜ | |
 
 ---
@@ -50,6 +50,9 @@
 | Booking links | Pass `?trip=...&package=...` to `contact.html` for the form to pre-fill | Claude, 2026-12-18 |
 | Custom JS | One file, `src/js/booking.js`, loaded only on contact.html | Claude, 2026-12-18 |
 | Team photos | Initials avatars (team is fictional) | Claude, 2026-12-18 |
+| Responsive images | Each photo has a smaller copy (960/600/500px) via `srcset`/`sizes` | Claude, 2026-12-18 (Lighthouse) |
+| Focus ring | One rule + `--focus-ring` custom property, overriding Bootstrap's component focus glows | Claude, 2026-12-18 |
+| Lighthouse | Run with `npx lighthouse` as a one-off testing tool, not added to the project | Claude, 2026-12-18 |
 | npm audit warnings (37) | Accepted and documented. All are in gulp-imagemin's dev-only build tools; the forced fix is a breaking downgrade | Claude, documented in guide §8 |
 
 ---
@@ -70,7 +73,7 @@
 | `src/js/booking.js` | Pre-fill from URL, min date, character counter, validation + modal (only custom JS) |
 | `gulpfile.mjs` | Build: `clean` → parallel(`html`, `css`, `js`, `images`, `vendor`); default task also watches |
 | `README.md` | Recruiter-facing (screenshots + live link still to add) |
-| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–4 content, 43 Q&As (each rated for complexity out of 5), 14 challenges logged |
+| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–4 content, 52 Q&As (each rated for complexity out of 5), 21 challenges logged |
 | `PROGRESS.md` | This file |
 | `CLAUDE.md` | Standing rules for the AI assistant (auto-read each session) |
 
@@ -115,8 +118,12 @@ To continue with Claude Code: open it **inside the Portfolio Project 1 folder** 
 - Built Packages, About, Contact + booking.js. Automated browser test of the form: 22/22 checks pass (prefill, validation, XSS, modal focus, reset).
 - Fixed: radio-group error not showing, validation colour contrast, focus return after modal, phone tables.
 
+### 2026-12-18: Session 2 (Phase 5)
+- 36 page × width checks; Lighthouse all pages 100/100/100/100 (mobile, gzip); keyboard-only test; heading order.
+- Fixed: eyebrow contrast, carousel dot size, favicon 404, responsive images, Bootstrap focus override, faint form borders.
+
 **Open items / reminders for next session**
 - **Photographer names** for the 5 photos still need adding to README Credits. Open each link in the README table in a normal browser (the automated lookup was blocked).
 - Header/footer source of truth = `src/index.html`. For a new page in `pages/`, copy the blocks between the `SHARED HEADER` / `SHARED FOOTER` comments, change `index.html` → `../index.html` and `pages/x.html` → `x.html`, and move `aria-current="page"` to that page's link.
 - Phase 3 needs more photos: 3–4 gallery images each for Bali, Kerala and Ladakh.
-- Tablet (768px): the 3 featured cards show as 2 + 1. Acceptable for now; revisit in the Phase 5 responsiveness pass.
+- Tablet (768px): the 3 featured cards show as 2 + 1. Kept (common pattern); listed in guide §9.

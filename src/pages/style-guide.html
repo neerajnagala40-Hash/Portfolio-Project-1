@@ -8,6 +8,8 @@
   <title>Style Guide | Wanderlust</title>
   <meta name="description" content="Wanderlust design system: colours, typography, buttons and cards.">
   <!-- Order matters: Bootstrap first, our stylesheet second, so ours wins ties. -->
+  <!-- SVG favicon: one tiny file that stays sharp at every size. -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../css/style.css">
   <style>
@@ -107,7 +109,9 @@
         <h2 id="cards-title">Cards</h2>
         <div class="card-grid">
           <article class="wl-card animate-fade-up delay-1">
-            <div class="wl-card__media"><img src="../images/bali-temple.jpg" width="1200" height="900" loading="lazy" alt="Pura Ulun Danu temple reflected in Lake Bratan, Bali"></div>
+            <div class="wl-card__media"><img src="../images/bali-temple.jpg"
+           srcset="../images/bali-temple-600.jpg 600w, ../images/bali-temple.jpg 1200w"
+           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy" alt="Pura Ulun Danu temple reflected in Lake Bratan, Bali"></div>
             <div class="wl-card__body">
               <span class="tag">Indonesia</span>
               <h3>Bali, Indonesia</h3>
@@ -119,7 +123,9 @@
             </div>
           </article>
           <article class="wl-card animate-fade-up delay-2">
-            <div class="wl-card__media"><img src="../images/kerala-houseboat.jpg" width="1200" height="900" loading="lazy" alt="A thatched houseboat on a palm-lined Kerala backwater"></div>
+            <div class="wl-card__media"><img src="../images/kerala-houseboat.jpg"
+           srcset="../images/kerala-houseboat-600.jpg 600w, ../images/kerala-houseboat.jpg 1200w"
+           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy" alt="A thatched houseboat on a palm-lined Kerala backwater"></div>
             <div class="wl-card__body">
               <span class="tag">India</span>
               <h3>Kerala</h3>
@@ -131,7 +137,9 @@
             </div>
           </article>
           <article class="wl-card animate-fade-up delay-3">
-            <div class="wl-card__media"><img src="../images/ladakh-road.jpg" width="1200" height="900" loading="lazy" alt="A motorcyclist on a mountain road in Ladakh"></div>
+            <div class="wl-card__media"><img src="../images/ladakh-road.jpg"
+           srcset="../images/ladakh-road-600.jpg 600w, ../images/ladakh-road.jpg 1200w"
+           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy" alt="A motorcyclist on a mountain road in Ladakh"></div>
             <div class="wl-card__body">
               <span class="tag">India</span>
               <h3>Ladakh</h3>

@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Packages: Budget, Standard and Premium trips | Wanderlust</title>
   <meta name="description" content="Compare Wanderlust's Budget, Standard and Premium packages: what's included, prices for every destination, and answers to common questions.">
+  <!-- SVG favicon: one tiny file that stays sharp at every size. -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="preload" as="image" href="../images/banner-open-road.jpg">
+  <link rel="preload" as="image" href="../images/banner-open-road.jpg"
+        imagesrcset="../images/banner-open-road-960.jpg 960w, ../images/banner-open-road.jpg 1920w" imagesizes="100vw">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -51,7 +54,9 @@
 
     <!-- Page banner: photo + overlay + breadcrumb trail -->
     <section class="page-banner" aria-labelledby="page-title">
-      <img class="page-banner__img" src="../images/banner-open-road.jpg" width="1920" height="1080" alt="An empty road winding between red sandstone cliffs towards distant mountains" fetchpriority="high">
+      <img class="page-banner__img" src="../images/banner-open-road.jpg"
+           srcset="../images/banner-open-road-960.jpg 960w, ../images/banner-open-road.jpg 1920w"
+           sizes="100vw" width="1920" height="1080" alt="An empty road winding between red sandstone cliffs towards distant mountains" fetchpriority="high">
       <div class="page-banner__content container-wl">
         <!-- A breadcrumb is a <nav> with an ordered list: it shows where this
              page sits in the site, and the last item is the current page. -->

@@ -3,7 +3,7 @@
 > The code shows **what** exists. This guide records **why**, what was left out, and the trade-offs, so every decision can be explained in an interview.
 > Written **alongside** the code. Each section grows phase by phase.
 
-**Progress:** Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ✅ · Phase 5 ⬜ · Phase 6 ⬜ · Phase 7 ⬜
+**Progress:** Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ✅ · Phase 5 ✅ · Phase 6 ⬜ · Phase 7 ⬜
 
 > **Adapted for a front-end project.** This site has no server, database or API, so sections 3, 4 and 7 cover what this project actually has: the layout/styling system, the HTML structure and forms, and the computer-science ideas underneath HTML/CSS/Gulp.
 
@@ -233,7 +233,16 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 - White focus ring on dark sections (hero, stats, banner, footer), because the orange ring is below WCAG's 3:1 for focus indicators on dark teal.
 - Build verified: 5 photos compressed by 39.8% in total (540 kB saved); every CSS/JS/image URL returns 200 from a local server.
 
-**Coming:** Lighthouse audit (target ≥ 90 accessibility), keyboard-only walkthrough, tests at 360/768/1024/1440px (Phase 5); Render static-site deploy (Phase 6).
+**Done in Phase 5 (quality pass)**
+- **Layout:** all 9 pages checked automatically at 360, 768, 1024 and 1440px (36 combinations) for sideways scrolling and broken images: 0 problems. Key pages screenshotted at each width and reviewed by eye.
+- **Lighthouse (mobile, served with gzip like Render):** every page scores **100 performance / 100 accessibility / 100 best practices / 100 SEO**. LCP about 1.5 s, CLS 0.
+  - First run (no compression, full-size photos): performance 74–88, accessibility 93–100, best practices 96. Fixes are listed in Challenges #15–#20.
+- **Keyboard-only test:** first Tab reaches the skip link, which becomes visible and jumps into `<main>`; the mobile menu opens with Enter (`aria-expanded` flips to true); carousel moves with Enter and never auto-advances; itinerary days open with Space and close with Enter; a visible 3px focus ring appears on every control.
+- **Structure:** each page has exactly one `<h1>` and no skipped heading levels.
+- **Form:** 22 automated checks (pre-fill, every validation rule, XSS-safe summary, modal focus trap and focus return, reset, tampered URLs).
+- **Responsive images:** every photo has a smaller copy (960px banners, 600px cards) offered through `srcset`/`sizes`; the preload hints use `imagesrcset`, so phones download roughly a quarter of the bytes.
+
+**Coming:** Render static-site deploy (Phase 6).
 
 **Security notes**
 - `npm audit` reports 37 warnings. All of them are inside **gulp-imagemin's image-tool installers** (the build-time helpers that download the image compressors). They are `devDependencies`: they run only on the developer's machine or the build server, and **none of that code ships to visitors' browsers**. `npm audit fix --force` would downgrade gulp-imagemin to v7 (a breaking change), so we accepted the warnings and documented them.
@@ -248,7 +257,8 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 | Booking form has no backend | Requests aren't actually delivered (the page says so) | Express endpoint that **re-validates on the server** (client checks can be bypassed), then Nodemailer or MongoDB; add rate limiting and a honeypot field against spam |
 | Nav links to Destinations/Packages/About/Contact/detail pages 404 for now | Only until Phases 3–4 build those pages | n/a |
 | Non-featured destinations (Rajasthan, Amritsar, Thailand, Vietnam, Maldives) have no detail page | Their "Enquire" button goes straight to the booking form | Data-driven template (one detail page fed by JSON) |
-| Photos are single-size JPGs | Phones download the 1200px card image | `srcset`/`sizes` with 2–3 widths, plus WebP (Phase 5 candidate) |
+| JPG only (with 2 sizes each) | Modern formats would be ~30% smaller still | Add WebP/AVIF versions with `<picture>`; needs an image-conversion step in the build |
+| Tablet (768–1023px): 3 featured cards show as 2 + 1 | Slightly unbalanced row | A dedicated tablet layout (e.g. the third card spanning both columns horizontally) |
 | Every destination page is hand-written HTML | 100 destinations = 100 files | Store destinations as data (JSON/MongoDB) and render one template per destination |
 
 ---
@@ -271,6 +281,13 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 | 12 | Bootstrap's default error red was borderline for contrast on our sand background | `#dc3545` is about 4.5:1 there, and its green is lower | Set `--bs-form-invalid-color: #b02a37` and `--bs-form-valid-color: #146c43` on the form |
 | 13 | After closing the modal, keyboard focus was lost (it went back to the top of the page) | Bootstrap returns focus automatically only when the modal is opened by a `data-bs-toggle` button. Ours is opened from JavaScript | In the `hidden.bs.modal` handler, focus the submit button explicitly. Verified with an automated keyboard test (Esc → focus on submit) |
 | 14 | On phones, the comparison tables showed only two columns and gave no clue there was more | `.table-responsive` scrolls sideways, but nothing tells the user | A "Swipe sideways" hint (phones only) plus a sticky first column, so row labels stay visible while scrolling |
+| 15 | Lighthouse: orange "eyebrow" labels failed contrast on the pale-teal sections | `#b4531a` is 4.6:1 on sand but about 4.3:1 on `#e3f0f1` | `.section--tinted .eyebrow` uses the darker orange. The colour token was only checked against one background originally: check every background a token sits on |
+| 16 | Lighthouse: carousel dots too small to tap | 10 × 10px buttons; WCAG 2.5.8 asks for at least 24 × 24px | Transparent 7px borders make the button 24px; `background-clip: padding-box` keeps the visible dot at 10px |
+| 17 | Lighthouse "Best practices": a 404 error in the console on every page | No favicon, so the browser's automatic `/favicon.ico` request failed | Added a 235-byte SVG favicon and a `<link rel="icon">` on every page |
+| 18 | Performance only 74–88 on mobile, LCP up to 5 s | (a) Phones downloaded the 1920px banners; (b) my local test server didn't compress files, unlike Render | Added 960px/600px copies with `srcset`/`sizes` and `imagesrcset` preloads; re-tested through a gzip server → 100 on every page, LCP ~1.5 s |
+| 19 | Keyboard focus on nav links and buttons was a faint blue glow, not our ring | Bootstrap's `.nav-link:focus-visible` / `.btn:focus-visible` (class + pseudo-class) are more specific than our bare `:focus-visible`, and set `outline: 0` | Listed those components in our focus rule, and moved the ring colour into a `--focus-ring` custom property that dark sections set to white. Found by tabbing through the site and reading the computed styles |
+| 20 | Form fields' borders were almost invisible | They used the decorative `--color-border` (~1.3:1); WCAG 1.4.11 asks for 3:1 for control outlines | Form controls get `#77838b` (~4:1) |
+| 21 | Responsive copies of the Ladakh photos came back as error pages | Wikimedia now only serves certain thumbnail widths (e.g. 500, 960); 640 isn't one | Used 500px and 960px, and checked every file's real dimensions before using it |
 
 ---
 
@@ -416,3 +433,30 @@ The team is fictional. Using stock photos of real people as if they were staff w
 
 **Q43. Why does only the Contact page load your JavaScript file?** · *Complexity: 2/5*
 It's the only page that needs it. Every other page uses just Bootstrap's bundle (for the menu and carousel). Loading `booking.js` site-wide would mean downloading and running code that does nothing on those pages.
+
+**Q44. What are `srcset` and `sizes`?** · *Complexity: 3/5*
+`srcset` lists copies of the same image with their real widths (`hero-960.jpg 960w, hero.jpg 1920w`). `sizes` tells the browser how wide the image will be displayed (`100vw` for a banner; `(min-width: 768px) 50vw, 100vw` for the split image). The browser combines that with the screen's pixel density and downloads the smallest copy that will look sharp. I wrote `sizes` per layout (banner, card, gallery big/small, split), because a wrong `sizes` makes the browser pick the wrong file.
+
+**Q45. What Lighthouse scores did you get, and what did you fix to get them?** · *Complexity: 3/5*
+100 in all four categories on every page (mobile). The first run was 74–88 performance and 93–100 accessibility. I fixed contrast on one label colour, carousel dot tap size, a missing favicon causing a console 404, and oversized images on phones (responsive `srcset`).
+
+**Q46. Your local Lighthouse score was 77 and then 100. Was that just the image fix?** · *Complexity: 4/5*
+No. Part of it was the test setup. Python's simple server doesn't compress files, so Bootstrap's CSS went over the wire at 230 KB instead of about 31 KB gzipped. Render compresses automatically. Once I tested through a server that gzips, like production does, the numbers matched reality. Lesson: measure in conditions that match production, or you'll optimise the wrong thing.
+
+**Q47. What are LCP and CLS, and how does your site do?** · *Complexity: 3/5*
+Largest Contentful Paint is when the biggest thing on screen (here, the banner photo) finishes rendering. Mine is about 1.5 s on simulated mobile, thanks to preloading the right-sized image and `fetchpriority="high"`. Cumulative Layout Shift measures content jumping around while loading. Mine is 0, because every image has `width`/`height` (or `aspect-ratio`), so space is reserved before it arrives.
+
+**Q48. Bootstrap broke your focus styles. How did you find and fix that?** · *Complexity: 4/5*
+Tabbing through the site, nav links showed a faint blue glow instead of my 3px ring. Reading the computed styles showed Bootstrap's `.nav-link:focus-visible { outline: 0; box-shadow: ... }`. A class plus a pseudo-class is more specific than my bare `:focus-visible`, so it won. I listed the affected components in my focus rule and put the colour in a custom property (`--focus-ring`), which dark sections set to white. One rule now covers every control on every background.
+
+**Q49. What's the minimum touch-target size, and where did it matter?** · *Complexity: 3/5*
+WCAG 2.2 (criterion 2.5.8) asks for at least 24 × 24 CSS pixels. Platform guidelines recommend around 44–48px. My carousel dots were 10px. I kept the small visible dot but enlarged the clickable area with transparent borders and `background-clip: padding-box`.
+
+**Q50. Lighthouse gives 100 for accessibility. Does that mean the site is accessible?** · *Complexity: 3/5*
+No. Automated tools catch maybe a third of issues: missing alt text, contrast, missing labels. They can't tell whether focus order makes sense or whether a modal returns focus. So I also tested keyboard-only (skip link, menu, carousel, itinerary, form, modal), checked heading order on every page, and found two real bugs Lighthouse missed: Bootstrap overriding my focus ring, and focus not returning after the modal.
+
+**Q51. How did you test responsiveness?** · *Complexity: 2/5*
+Mobile-first CSS, then a script that loaded every page at 360, 768, 1024 and 1440px and reported any element wider than the screen (36 combinations, 0 problems), plus screenshots that I reviewed by eye. Tip: headless Chrome can't make windows narrower than about 500px, so I loaded pages inside iframes of the exact width.
+
+**Q52. What does WCAG say about the borders of form fields?** · *Complexity: 3/5*
+Criterion 1.4.11 (non-text contrast) asks for 3:1 between a control's boundary and its background, so people can see where the input is. My decorative border colour was about 1.3:1, so form fields got their own darker border (about 4:1) while cards kept the soft one.

@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kerala Backwaters &amp; Hills: 6 days / 5 nights in Kerala | Wanderlust</title>
   <meta name="description" content="Six days in Kerala: Fort Kochi, Munnar's tea hills, a spice farm in Thekkady and a night on an Alleppey houseboat. From ₹24,999.">
+  <!-- SVG favicon: one tiny file that stays sharp at every size. -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="preload" as="image" href="../images/kerala-houseboat-wide.jpg">
+  <link rel="preload" as="image" href="../images/kerala-houseboat-wide.jpg"
+        imagesrcset="../images/kerala-houseboat-wide-960.jpg 960w, ../images/kerala-houseboat-wide.jpg 1920w" imagesizes="100vw">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -51,7 +54,9 @@
 
     <!-- Page banner: photo + overlay + breadcrumb trail -->
     <section class="page-banner" aria-labelledby="page-title">
-      <img class="page-banner__img" src="../images/kerala-houseboat-wide.jpg" width="1920" height="1080" alt="A two-storey houseboat cruising across a wide backwater under a blue sky" fetchpriority="high">
+      <img class="page-banner__img" src="../images/kerala-houseboat-wide.jpg"
+           srcset="../images/kerala-houseboat-wide-960.jpg 960w, ../images/kerala-houseboat-wide.jpg 1920w"
+           sizes="100vw" width="1920" height="1080" alt="A two-storey houseboat cruising across a wide backwater under a blue sky" fetchpriority="high">
       <div class="page-banner__content container-wl">
         <!-- A breadcrumb is a <nav> with an ordered list: it shows where this
              page sits in the site, and the last item is the current page. -->
@@ -145,15 +150,21 @@
         <h2 id="gallery-title">Gallery</h2>
         <div class="gallery">
           <figure>
-            <img src="../images/kerala-tea-hills.jpg" width="1200" height="900" loading="lazy" alt="Rolling green hills covered in neatly clipped tea bushes">
+            <img src="../images/kerala-tea-hills.jpg"
+           srcset="../images/kerala-tea-hills-600.jpg 600w, ../images/kerala-tea-hills.jpg 1200w"
+           sizes="(min-width: 768px) 60vw, 100vw" width="1200" height="900" loading="lazy" alt="Rolling green hills covered in neatly clipped tea bushes">
             <figcaption>Tea estates, Munnar<small>Photo: <a href="https://unsplash.com/license">Unsplash</a></small></figcaption>
           </figure>
           <figure>
-            <img src="../images/kerala-canoe.jpg" width="1200" height="900" loading="lazy" alt="A wooden canoe on a narrow backwater canal shaded by palm trees">
+            <img src="../images/kerala-canoe.jpg"
+           srcset="../images/kerala-canoe-600.jpg 600w, ../images/kerala-canoe.jpg 1200w"
+           sizes="(min-width: 768px) 30vw, 50vw" width="1200" height="900" loading="lazy" alt="A wooden canoe on a narrow backwater canal shaded by palm trees">
             <figcaption>Village backwaters<small>Photo: <a href="https://unsplash.com/license">Unsplash</a></small></figcaption>
           </figure>
           <figure>
-            <img src="../images/kerala-houseboat.jpg" width="1200" height="900" loading="lazy" alt="A thatched houseboat gliding along a palm-lined backwater">
+            <img src="../images/kerala-houseboat.jpg"
+           srcset="../images/kerala-houseboat-600.jpg 600w, ../images/kerala-houseboat.jpg 1200w"
+           sizes="(min-width: 768px) 30vw, 50vw" width="1200" height="900" loading="lazy" alt="A thatched houseboat gliding along a palm-lined backwater">
             <figcaption>Kettuvallam houseboat<small>Photo: <a href="https://unsplash.com/license">Unsplash</a></small></figcaption>
           </figure>
         </div>

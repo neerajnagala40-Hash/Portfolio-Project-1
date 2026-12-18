@@ -381,9 +381,26 @@ p { max-width: 65ch; }  /* ~65 characters per line is the comfortable reading wi
 /* DECISION: :focus-visible shows a strong outline only for keyboard users,
    so mouse clicks don't leave a ring behind, but keyboard users never lose
    track of where they are. Never remove focus outlines without a replacement. */
-:focus-visible {
-  outline: 3px solid var(--color-focus);
+/* The ring colour is a custom property, so dark sections can switch it to
+   white just by setting --focus-ring (see section 10). */
+:root { --focus-ring: var(--color-focus); }
+
+:focus-visible,
+/* Bootstrap gives these components their own faint blue focus glow, with
+   a more specific selector (.nav-link:focus-visible beats :focus-visible).
+   Naming them here restores our clear ring everywhere (found in Phase 5
+   by tabbing through the site). Form fields keep Bootstrap's glow,
+   recoloured to the brand in section 23. */
+.nav-link:focus-visible,
+.btn:focus-visible,
+.btn-close:focus-visible,
+.navbar-toggler:focus-visible,
+.carousel-control-prev:focus-visible,
+.carousel-control-next:focus-visible,
+.carousel-indicators [data-bs-target]:focus-visible {
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
+  box-shadow: none;
 }
 
 /* "Skip to main content" link: hidden until a keyboard user presses Tab,
@@ -568,10 +585,10 @@ p { max-width: 65ch; }  /* ~65 characters per line is the comfortable reading wi
 
 /* Elements on dark backgrounds get a white focus ring, because the orange
    ring would not stand out enough there (WCAG asks for 3:1). */
-.hero :focus-visible,
-.stats :focus-visible,
-.cta-banner :focus-visible,
-.site-footer :focus-visible { outline-color: var(--color-white); }
+.hero,
+.stats,
+.cta-banner,
+.site-footer { --focus-ring: var(--color-white); }
 
 .stats {
   background-color: var(--color-primary);
@@ -883,7 +900,7 @@ p { max-width: 65ch; }  /* ~65 characters per line is the comfortable reading wi
 .page-banner__content { position: relative; z-index: 1; }
 .page-banner h1 { color: var(--color-white); margin-bottom: var(--space-2); }
 .page-banner p { color: rgba(255, 255, 255, 0.92); font-size: var(--text-lg); margin-bottom: 0; }
-.page-banner :focus-visible { outline-color: var(--color-white); }
+.page-banner { --focus-ring: var(--color-white); }
 
 /* A banner without a photo (e.g. the Contact page): plain brand colour. */
 .page-banner--plain { min-height: 0; background-color: var(--color-primary); }
@@ -1326,6 +1343,14 @@ p { max-width: 65ch; }  /* ~65 characters per line is the comfortable reading wi
 .required-mark { color: var(--color-accent-dark); }
 .form-note { color: var(--color-text-muted); font-size: var(--text-sm); }
 
+/* DECISION: form fields get a darker border than the decorative
+   --color-border. WCAG 1.4.11 asks for 3:1 contrast on the outline of
+   controls, so people can see where to click and type. #77838b on white
+   is about 4:1; the pale card border (#e2ddd5) would be about 1.3:1. */
+.form-control,
+.form-select,
+.form-check-input { border-color: #77838b; }
+
 /* Brand-coloured focus and checked states for Bootstrap's inputs. */
 .form-control:focus,
 .form-select:focus,
@@ -1395,4 +1420,26 @@ p { max-width: 65ch; }  /* ~65 characters per line is the comfortable reading wi
   z-index: 1;
   background-color: var(--color-white);   /* covers cells scrolling underneath */
   box-shadow: inset -1px 0 0 var(--color-border);
+}
+
+
+/* ==========================================================================
+   Phase 5 fixes (found by the Lighthouse accessibility audit)
+   ========================================================================== */
+
+/* The orange eyebrow is 4.6:1 on sand but only ~4.3:1 on the pale-teal
+   tinted sections, just under WCAG AA. The darker orange fixes it. */
+.section--tinted .eyebrow { color: var(--color-accent-dark); }
+
+/* Bootstrap colours <code> pink (#d63384), about 4:1 on white. */
+code { color: var(--color-accent-dark); }
+
+/* Carousel dots: keep the small 10px dot, but make the clickable area at
+   least 24 x 24px (WCAG 2.5.8 target size). Transparent borders enlarge
+   the button; background-clip keeps the colour only in the middle. */
+.testimonials__controls .carousel-indicators [data-bs-target] {
+  box-sizing: content-box;
+  border: 7px solid transparent;
+  background-clip: padding-box;
+  margin-inline: 0;
 }

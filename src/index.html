@@ -8,12 +8,15 @@
   <title>Wanderlust | Handpicked trips to Bali, Kerala and Ladakh</title>
   <meta name="description" content="Wanderlust plans small-group and private trips to Bali, Kerala and Ladakh, with local guides, clear prices and 24/7 support on the road.">
   <!-- Order matters: Bootstrap first, our stylesheet second, so ours wins ties. -->
+  <!-- SVG favicon: one tiny file that stays sharp at every size. -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <!-- DECISION: the hero photo is the largest thing on screen (the LCP
        element), so we ask the browser to start downloading it immediately,
        before it has even parsed the CSS. -->
-  <link rel="preload" as="image" href="images/hero-beach.jpg">
+  <link rel="preload" as="image" href="images/hero-beach.jpg"
+        imagesrcset="images/hero-beach-960.jpg 960w, images/hero-beach.jpg 1920w" imagesizes="100vw">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -58,8 +61,14 @@
     <!-- ===== HERO ===== -->
     <section class="hero" aria-labelledby="hero-title">
       <!-- DECISION: a real <img> (not a CSS background) so it can have alt
-           text, explicit width/height, and fetchpriority. -->
-      <img class="hero__img" src="images/hero-beach.jpg" width="1920" height="1080"
+           text, explicit width/height, and fetchpriority.
+           srcset + sizes = responsive images: we list two copies (960px and
+           1920px wide) and say the image fills the screen width (100vw).
+           The browser then downloads only the one that fits the device, so
+           phones skip the large file. (Added in Phase 5 after Lighthouse.) -->
+      <img class="hero__img" src="images/hero-beach.jpg"
+           srcset="images/hero-beach-960.jpg 960w, images/hero-beach.jpg 1920w"
+           sizes="100vw" width="1920" height="1080"
            alt="Gentle waves rolling onto a sandy beach at sunset" fetchpriority="high">
       <div class="hero__content container-wl">
         <span class="eyebrow eyebrow--light animate-fade-up">Small groups · Local guides</span>
@@ -98,7 +107,9 @@
             <div class="wl-card__media">
               <!-- loading="lazy": these are below the fold, so the browser
                    waits until you scroll near them before downloading. -->
-              <img src="images/bali-temple.jpg" width="1200" height="900" loading="lazy"
+              <img src="images/bali-temple.jpg"
+           srcset="images/bali-temple-600.jpg 600w, images/bali-temple.jpg 1200w"
+           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy"
                    alt="Pura Ulun Danu temple with its tall tiered roof reflected in Lake Bratan, Bali">
             </div>
             <div class="wl-card__body">
@@ -116,7 +127,9 @@
 
           <article class="wl-card">
             <div class="wl-card__media">
-              <img src="images/kerala-houseboat.jpg" width="1200" height="900" loading="lazy"
+              <img src="images/kerala-houseboat.jpg"
+           srcset="images/kerala-houseboat-600.jpg 600w, images/kerala-houseboat.jpg 1200w"
+           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy"
                    alt="A traditional thatched houseboat gliding along a palm-lined backwater in Kerala">
             </div>
             <div class="wl-card__body">
@@ -132,7 +145,9 @@
 
           <article class="wl-card">
             <div class="wl-card__media">
-              <img src="images/ladakh-road.jpg" width="1200" height="900" loading="lazy"
+              <img src="images/ladakh-road.jpg"
+           srcset="images/ladakh-road-600.jpg 600w, images/ladakh-road.jpg 1200w"
+           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy"
                    alt="A motorcyclist riding an empty mountain road towards snow-capped peaks in Ladakh">
             </div>
             <div class="wl-card__body">
@@ -202,7 +217,9 @@
     <section class="section" aria-labelledby="how-title">
       <div class="container-wl split">
         <div class="split__media">
-          <img src="images/travel-planning.jpg" width="1200" height="900" loading="lazy"
+          <img src="images/travel-planning.jpg"
+           srcset="images/travel-planning-600.jpg 600w, images/travel-planning.jpg 1200w"
+           sizes="(min-width: 768px) 50vw, 100vw" width="1200" height="900" loading="lazy"
                alt="A paper map with a camera, notebook, pencil and backpack laid out for trip planning">
         </div>
         <div class="split__text">

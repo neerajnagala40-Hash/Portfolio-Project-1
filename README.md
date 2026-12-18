@@ -2,7 +2,7 @@
 
 A multi-page, fully responsive and accessible travel agency website built with **pure HTML5, CSS3 and Bootstrap**, plus a **Gulp build pipeline** that optimises images and produces a deploy-ready `dist/` folder.
 
-> 🚧 **Status:** in progress. Phases 1–4 of 7 are complete: all 9 pages, including the booking form.
+> 🚧 **Status:** in progress. Phases 1–5 of 7 are complete: all 9 pages built and tested (Lighthouse 100 in every category).
 
 **Live site:** _coming in Phase 6 (Render)_
 
