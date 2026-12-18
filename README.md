@@ -70,7 +70,8 @@ Portfolio Project 1/
 ├── gulpfile.mjs          ← build pipeline
 ├── package.json
 ├── README.md
-└── INTERVIEW_GUIDE.md    ← design decisions, trade-offs and interview Q&A
+├── INTERVIEW_GUIDE.md    ← design decisions, trade-offs and interview Q&A
+└── PROGRESS.md           ← phase checklist, decisions and session log
 ```
 
 ## Credits
