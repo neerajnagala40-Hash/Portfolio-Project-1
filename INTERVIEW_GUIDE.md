@@ -254,7 +254,7 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 - **Why `npm ci`:** it installs exactly what `package-lock.json` records, so the server builds with the same versions I tested. `--include=dev` because Gulp and gulp-imagemin are devDependencies, which production installs can skip.
 - **Rehearsed before deploying:** fresh `git clone` → `npm ci --include=dev` → `npm run build` → 9 pages + 404 + 47 images in `dist/` (6.3 MB), in about 15 s.
 - **Custom 404:** Render serves `/404.html` for any missing URL. It uses root-absolute paths (`/css/style.css`) so it stays styled at any depth (tested at `/pages/old-trip.html`).
-- **Risk noted:** gulp-imagemin downloads OS-specific compressor binaries at install time. The build was verified on macOS only, so the first Render log should be checked for the image step.
+- **Live:** https://wanderlust-portfolio-project-1.onrender.com. The first Linux build on Render succeeded, including gulp-imagemin's OS-specific compressors (verified only on macOS beforehand).
 
 **Security notes**
 - `npm audit` reports 37 warnings. All of them are inside **gulp-imagemin's image-tool installers** (the build-time helpers that download the image compressors). They are `devDependencies`: they run only on the developer's machine or the build server, and **none of that code ships to visitors' browsers**. `npm audit fix --force` would downgrade gulp-imagemin to v7 (a breaking change), so we accepted the warnings and documented them.

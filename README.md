@@ -2,7 +2,7 @@
 
 A multi-page, fully responsive and accessible travel agency website built with **pure HTML5, CSS3 and Bootstrap**, plus a **Gulp build pipeline** that optimises images and produces a deploy-ready `dist/` folder.
 
-**Live site:** _link added after the first Render deploy_ · **Lighthouse (mobile):** 100 Performance · 100 Accessibility · 100 Best Practices · 100 SEO on every page
+**Live site:** **[wanderlust-portfolio-project-1.onrender.com](https://wanderlust-portfolio-project-1.onrender.com)** · **Lighthouse (mobile):** 100 Performance · 100 Accessibility · 100 Best Practices · 100 SEO on every page
 
 ![Wanderlust home page on desktop](docs/screenshots/home-desktop.jpg)
 

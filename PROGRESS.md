@@ -4,10 +4,10 @@
 > Updated at the end of every phase (and whenever a decision is made).
 
 **Last updated:** 2026-12-18
-**Current status:** All 7 phases ✅ complete, tested by the owner and pushed. Checkpoint branch `v1-live` created. **Next up:** create the Render static site → add the live link to README.
+**Current status:** All 7 phases ✅ complete, tested by the owner and pushed. Checkpoint branch `v1-live` created. Deployed on Render and verified live. **Project complete.**
 **Push policy:** Phases 3–7 are committed locally only; push to GitHub after the owner's final checks.
 **GitHub (public):** https://github.com/neerajnagala40-Hash/Portfolio-Project-1
-**Live site:** not deployed yet (Phase 6)
+**Live site:** https://wanderlust-portfolio-project-1.onrender.com
 
 ---
 
@@ -20,8 +20,8 @@
 | 3 | Destinations page + 3 detail pages (Bali, Kerala, Ladakh) | ✅ Done (local commit) | 2026-12-18 |
 | 4 | Packages, About, Contact/Booking form (+ Bootstrap modal) | ✅ Done (local commit) | 2026-12-18 |
 | 5 | Responsiveness + accessibility pass (360/768/1024/1440, Lighthouse ≥ 90) | ✅ Done (local commit): Lighthouse 100/100/100/100 on all pages | 2026-12-18 |
-| 6 | Deploy to Render as a static site from `dist/` | ✅ Prepared (local commit); owner creates the Render site after pushing | 2026-12-18 |
-| 7 | README (screenshots, live link) + INTERVIEW_GUIDE completed (all relevant Qs, each rated /5) | ✅ Done (local commit); live link added after deploy | 2026-12-18 |
+| 6 | Deploy to Render as a static site from `dist/` | ✅ Live: https://wanderlust-portfolio-project-1.onrender.com | 2026-12-18 |
+| 7 | README (screenshots, live link) + INTERVIEW_GUIDE completed (all relevant Qs, each rated /5) | ✅ Done | 2026-12-18 |
 
 ---
 
@@ -138,8 +138,10 @@ To continue with Claude Code: open it **inside the Portfolio Project 1 folder** 
 ### 2026-12-18: Session 2 (release)
 - Owner tested the site with TESTING.md: approved. Pushed 6 commits to `main`; created and pushed branch `v1-live` as the v1 checkpoint.
 
+### 2026-12-18: Session 2 (live)
+- Render Static Site created by the owner; first Linux build succeeded. Live at https://wanderlust-portfolio-project-1.onrender.com. Verified: pages 200, missing page 404, gzip on.
+
 **Open items / reminders for next session**
-- **Owner:** create the Render Static Site (settings in README). Watch the first build log for the image step (Linux build not testable locally). Then send Claude the live URL to add to README.
 - Photographer names for the Unsplash photos (README Credits) are still to be added by hand.
 - Header/footer source of truth = `src/index.html`. For a new page in `pages/`, copy the blocks between the `SHARED HEADER` / `SHARED FOOTER` comments, change `index.html` → `../index.html` and `pages/x.html` → `x.html`, and move `aria-current="page"` to that page's link.
 - Tablet (768px): the 3 featured cards show as 2 + 1. Kept (common pattern); listed in guide §9.
