@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destinations: India, Southeast Asia and the Maldives | Wanderlust</title>
+  <meta name="description" content="Browse Wanderlust trips by region: Kerala, Ladakh, Rajasthan and Amritsar in India; Bali, Thailand and Vietnam; and the Maldives.">
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="preload" as="image" href="../images/banner-lake-boat.jpg">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===================== SHARED HEADER =====================
+       DECISION: copied by hand into every page (no include plugin), so the
+       project stays within course tools. If you change a link here, change
+       it on every page. Only "aria-current" and the relative paths differ
+       between pages (pages inside /pages use "../" to reach the root). -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container-wl">
+        <a class="navbar-brand brand" href="../index.html">
+          <span class="brand__mark" aria-hidden="true">W</span>
+          Wanderlust
+        </a>
+        <!-- Bootstrap's collapse plugin opens/closes the menu on phones.
+             aria-controls/aria-expanded tell screen readers what the button
+             does and whether the menu is open (Bootstrap updates it). -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <!-- aria-current="page" marks the page you are on: screen readers
+                 announce it, and the CSS uses it to underline the link. -->
+            <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="destinations.html" aria-current="page">Destinations</a></li>
+            <li class="nav-item"><a class="nav-link" href="packages.html">Packages</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-accent btn-sm nav-cta" href="contact.html">Book a trip</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- =================== END SHARED HEADER =================== -->
+
+  <main id="main">
+
+    <!-- Page banner: photo + overlay + breadcrumb trail -->
+    <section class="page-banner" aria-labelledby="page-title">
+      <img class="page-banner__img" src="../images/banner-lake-boat.jpg" width="1920" height="1080" alt="The bow of a wooden rowing boat on a calm, emerald mountain lake" fetchpriority="high">
+      <div class="page-banner__content container-wl">
+        <!-- A breadcrumb is a <nav> with an ordered list: it shows where this
+             page sits in the site, and the last item is the current page. -->
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="../index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Destinations</li>
+          </ol>
+        </nav>
+        <h1 id="page-title">Destinations</h1>
+        <p>Eight places we know inside out. Pick a region to jump straight to it.</p>
+      </div>
+    </section>
+
+    <!-- Region jump links. Sticky, so you can switch region at any point. -->
+    <nav class="region-nav" aria-label="Jump to region">
+      <div class="container-wl">
+        <ul>
+          <li><a href="#india">India</a></li>
+          <li><a href="#southeast-asia">Southeast Asia</a></li>
+          <li><a href="#indian-ocean">Indian Ocean</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="section region-section" id="india" aria-labelledby="india-title">
+      <div class="container-wl">
+        <div class="region-heading">
+          <h2 id="india-title">India</h2>
+          <p>From backwaters to the high Himalaya. 4 trips.</p>
+        </div>
+        <div class="card-grid">
+          <article class="wl-card">
+            <div class="wl-card__media">
+              <img src="../images/kerala-houseboat.jpg" width="1200" height="900" loading="lazy" alt="A thatched houseboat gliding along a palm-lined backwater in Kerala">
+            </div>
+            <div class="wl-card__body">
+              <span class="tag tag--accent">Full itinerary</span>
+              <h3>Kerala</h3>
+              <p>Houseboats on the backwaters, misty tea hills and spice gardens.</p>
+              <p class="card-meta">6 days · Easy</p>
+              <div class="wl-card__footer">
+                <span class="price">from ₹24,999</span>
+                <a class="btn btn-outline-brand btn-sm" href="kerala.html">Details<span class="visually-hidden"> about Kerala</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="wl-card">
+            <div class="wl-card__media">
+              <img src="../images/ladakh-road.jpg" width="1200" height="900" loading="lazy" alt="A motorcyclist riding an empty mountain road towards snow-capped peaks in Ladakh">
+            </div>
+            <div class="wl-card__body">
+              <span class="tag tag--accent">Full itinerary</span>
+              <h3>Ladakh</h3>
+              <p>High-altitude lakes, cliffside monasteries and epic mountain passes.</p>
+              <p class="card-meta">8 days · Moderate</p>
+              <div class="wl-card__footer">
+                <span class="price">from ₹32,999</span>
+                <a class="btn btn-outline-brand btn-sm" href="ladakh.html">Details<span class="visually-hidden"> about Ladakh</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="wl-card">
+            <div class="wl-card__media">
+              <img src="../images/rajasthan-jaipur.jpg" width="1200" height="900" loading="lazy" alt="The pink sandstone facade of Hawa Mahal in Jaipur, with decorated horses in the street">
+            </div>
+            <div class="wl-card__body">
+              <span class="tag">Tailor-made</span>
+              <h3>Rajasthan</h3>
+              <p>Pink-city palaces, desert forts and a night under the stars near Jaisalmer.</p>
+              <p class="card-meta">6 days · Easy</p>
+              <div class="wl-card__footer">
+                <span class="price">from ₹29,999</span>
+                <a class="btn btn-outline-brand btn-sm" href="contact.html?trip=rajasthan">Enquire<span class="visually-hidden"> about Rajasthan</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="wl-card">
+            <div class="wl-card__media">
+              <img src="../images/amritsar-golden-temple.jpg" width="1200" height="900" loading="lazy" alt="The Golden Temple glowing at dusk, reflected in its sacred pool">
+            </div>
+            <div class="wl-card__body">
+              <span class="tag">Tailor-made</span>
+              <h3>Amritsar</h3>
+              <p>The Golden Temple at dawn, langar kitchen and the Wagah border ceremony.</p>
+              <p class="card-meta">3 days · Easy</p>
+              <div class="wl-card__footer">
+                <span class="price">from ₹14,999</span>
+                <a class="btn btn-outline-brand btn-sm" href="contact.html?trip=amritsar">Enquire<span class="visually-hidden"> about Amritsar</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section region-section" id="southeast-asia" aria-labelledby="southeast-asia-title">
+      <div class="container-wl">
+        <div class="region-heading">
+          <h2 id="southeast-asia-title">Southeast Asia</h2>
+          <p>Islands, temples and limestone bays. 3 trips.</p>
+        </div>
+        <div class="card-grid">
+          <article class="wl-card">
+            <div class="wl-card__media">
+              <img src="../images/bali-temple.jpg" width="1200" height="900" loading="lazy" alt="Pura Ulun Danu temple with its tall tiered roof reflected in Lake Bratan, Bali">
+            </div>
+            <div class="wl-card__body">
+              <span class="tag tag--accent">Full itinerary</span>
+              <h3>Bali</h3>
+              <p>Lake temples, rice terraces and sunsets over the Indian Ocean.</p>
+              <p class="card-meta">7 days · Easy</p>
+              <div class="wl-card__footer">
+                <span class="price">from ₹54,999</span>
+                <a class="btn btn-outline-brand btn-sm" href="bali.html">Details<span class="visually-hidden"> about Bali</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="wl-card">
+            <div class="wl-card__media">
+              <img src="../images/thailand-krabi.jpg" width="1200" height="900" loading="lazy" alt="Colourful long-tail boats moored on a beach beneath a limestone cliff in Krabi">
+            </div>
+            <div class="wl-card__body">
+              <span class="tag">Tailor-made</span>
+              <h3>Thailand</h3>
+              <p>Long-tail boats, island hopping around Krabi and Bangkok's street food.</p>
+              <p class="card-meta">6 days · Easy</p>
+              <div class="wl-card__footer">
+                <span class="price">from ₹49,999</span>
+                <a class="btn btn-outline-brand btn-sm" href="contact.html?trip=thailand">Enquire<span class="visually-hidden"> about Thailand</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="wl-card">
+            <div class="wl-card__media">
+              <img src="../images/vietnam-halong.jpg" width="1200" height="900" loading="lazy" alt="Boats sailing between forested limestone islands in Ha Long Bay">
+            </div>
+            <div class="wl-card__body">
+              <span class="tag">Tailor-made</span>
+              <h3>Vietnam</h3>
+              <p>An overnight cruise on Ha Long Bay, Hoi An's lanterns and Hanoi's old quarter.</p>
+              <p class="card-meta">8 days · Easy</p>
+              <div class="wl-card__footer">
+                <span class="price">from ₹59,999</span>
+                <a class="btn btn-outline-brand btn-sm" href="contact.html?trip=vietnam">Enquire<span class="visually-hidden"> about Vietnam</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section region-section" id="indian-ocean" aria-labelledby="indian-ocean-title">
+      <div class="container-wl">
+        <div class="region-heading">
+          <h2 id="indian-ocean-title">Indian Ocean</h2>
+          <p>Barefoot luxury on the water. 1 trip.</p>
+        </div>
+        <div class="card-grid">
+          <article class="wl-card">
+            <div class="wl-card__media">
+              <img src="../images/maldives-villas.jpg" width="1200" height="900" loading="lazy" alt="A curving line of overwater villas above a turquoise lagoon">
+            </div>
+            <div class="wl-card__body">
+              <span class="tag">Tailor-made</span>
+              <h3>Maldives</h3>
+              <p>Overwater villas, house reefs for snorkelling and absolutely nothing to do.</p>
+              <p class="card-meta">5 days · Easy</p>
+              <div class="wl-card__footer">
+                <span class="price">from ₹89,999</span>
+                <a class="btn btn-outline-brand btn-sm" href="contact.html?trip=maldives">Enquire<span class="visually-hidden"> about Maldives</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" aria-labelledby="cta-title">
+      <div class="container-wl cta-banner__inner">
+        <div>
+          <h2 id="cta-title">Don't see your dream destination?</h2>
+          <p>We plan tailor-made trips across Asia. Tell us where, and we'll do the rest.</p>
+        </div>
+        <a class="btn btn-accent btn-lg" href="contact.html">Ask for a custom trip</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== SHARED FOOTER =====================
+       Copied by hand into every page, like the header. -->
+  <footer class="site-footer">
+    <div class="container-wl footer-grid">
+      <div>
+        <a class="brand brand--light" href="../index.html">
+          <span class="brand__mark" aria-hidden="true">W</span>
+          Wanderlust
+        </a>
+        <p class="footer-about">Small-group and private trips to Bali, Kerala and Ladakh, guided by locals since 2014.</p>
+      </div>
+
+      <!-- Each link group is its own <nav> with a label, so screen-reader
+           users can tell the footer menus apart from the main menu. -->
+      <nav aria-label="Footer: explore">
+        <h2 class="footer-heading">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Book a trip</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Footer: popular trips">
+        <h2 class="footer-heading">Popular trips</h2>
+        <ul class="footer-links">
+          <li><a href="bali.html">Bali</a></li>
+          <li><a href="kerala.html">Kerala</a></li>
+          <li><a href="ladakh.html">Ladakh</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-heading">Get in touch</h2>
+        <!-- <address> is for the contact details of the page's owner.
+             tel: and mailto: links open the phone dialler / email app. -->
+        <address class="footer-contact">
+          <a href="tel:+918000000000">+91 80000 00000</a><br>
+          <a href="mailto:hello@wanderlust.example">hello@wanderlust.example</a><br>
+          Bengaluru, India
+        </address>
+      </div>
+    </div>
+
+    <div class="container-wl footer-bottom">
+      <p>© 2026 Wanderlust. A portfolio project; this is not a real travel agency.</p>
+      <p><a href="style-guide.html">Style guide</a></p>
+    </div>
+  </footer>
+  <!-- =================== END SHARED FOOTER =================== -->
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

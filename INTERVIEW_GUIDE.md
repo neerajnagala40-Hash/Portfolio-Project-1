@@ -3,7 +3,7 @@
 > The code shows **what** exists. This guide records **why**, what was left out, and the trade-offs, so every decision can be explained in an interview.
 > Written **alongside** the code. Each section grows phase by phase.
 
-**Progress:** Phase 1 ✅ · Phase 2 ✅ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜ · Phase 7 ⬜
+**Progress:** Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜ · Phase 7 ⬜
 
 > **Adapted for a front-end project.** This site has no server, database or API, so sections 3, 4 and 7 cover what this project actually has: the layout/styling system, the HTML structure and forms, and the computer-science ideas underneath HTML/CSS/Gulp.
 
@@ -96,6 +96,18 @@ Base styles target phones (360px). `@media (min-width: 768px / 1024px / 1440px)`
 | `.testimonials` | Bootstrap carousel, restyled: arrows and dots moved into one row under the quote, 44px round buttons |
 | `.cta-banner`, `.site-footer` | Flexbox with `flex-wrap` (banner), `auto-fit` Grid (footer columns) |
 
+### Components added in Phase 3 (Destinations + detail pages)
+| Component | Technique worth mentioning |
+|---|---|
+| `.page-banner` | Shorter version of the hero (same photo + overlay idea); `clamp(260px, 42vh, 420px)` height |
+| Breadcrumb | Bootstrap's breadcrumb inside `<nav aria-label="Breadcrumb">`, recoloured through `--bs-breadcrumb-*` variables; last item has `aria-current="page"` |
+| `.region-nav` | Sticky row of in-page anchor links (`#india`); `overflow-x: auto` so chips scroll sideways on phones; target sections use `scroll-margin-top` to clear **two** sticky bars |
+| `.detail-layout` + `.glance` | Grid `2fr 1fr` from 1024px; the "Trip at a glance" `<aside>` is `position: sticky` beside the itinerary |
+| `.check-list` | Tick marks drawn with CSS borders on a rotated `::before` (no icon files) |
+| `.itinerary` / `.day` | Native `<details>`/`<summary>`; default marker hidden, custom +/− drawn with `::after` and `[open]` |
+| `.gallery` | `grid-template-areas` ("big a" / "big b"), rearranged per breakpoint; captions with credits overlaid on a gradient |
+| `.tier-grid` / `.tier` | Featured tier with a badge positioned with `translate(-50%, -50%)`; buttons aligned with `margin-top: auto` |
+
 Global addition: `text-wrap: balance` on headings, which evens out line lengths (no single orphan word on the last line).
 
 Naming follows a light **BEM-style** convention (`block__element`, `block--modifier`). You can tell from the class name which component a piece belongs to.
@@ -114,6 +126,11 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 - **Meaningful link text:** card buttons read "Details" visually but include `<span class="visually-hidden"> about Bali</span>`, because a screen reader's links list would otherwise show three identical "Details".
 - **Images:** every `<img>` has descriptive `alt`, explicit `width`/`height` (prevents layout shift), and `loading="lazy"` when below the fold. The hero image is instead preloaded with `<link rel="preload">` and `fetchpriority="high"`, since it is the Largest Contentful Paint element.
 - **Semantic choices on the Home page:** stats in a `<dl>` (term + description pairs), steps in an `<ol>` (order matters), reviews as `<figure>` + `<blockquote>` + `<figcaption>`, contact details in `<address>` with `tel:` / `mailto:` links.
+- **Breadcrumbs** use an ordered list (`<ol>`): the order of the trail is meaningful.
+- **Detail pages** use `<aside>` for the "Trip at a glance" box and a `<dl>` for its label/value pairs.
+- **Itinerary days** are `<details>` elements: the browser makes them keyboard- and screen-reader-accessible (announced as "collapsed/expanded"), and in Chrome, find-in-page can even open a closed day to reveal a match.
+- **Gallery** photos are `<figure>` + `<figcaption>`, and the caption carries the photo credit.
+- **Booking links** carry data in the URL query string (`contact.html?trip=bali&package=standard`); the booking form reads it in Phase 4.
 - _Booking form details (`pattern`, `required`, `type="email"`, `type="date"`, labels) are added in Phase 4._
 
 ---
@@ -132,6 +149,9 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 | `gulpfile.mjs` (ES module) | `gulpfile.js` with `require` | gulp-imagemin v9 is ESM-only; `.mjs` makes just this file an ES module |
 | Delete `dist/` with Node's built-in `fs.rm` | The `del` npm package | Node core already does it; one less dependency |
 | Hero photo as an `<img>` + overlay | CSS `background-image` | Can have alt text, width/height and `fetchpriority`; the browser discovers it earlier |
+| `<details>`/`<summary>` for the itinerary | Bootstrap accordion | Works with zero JS, accessible by default, less markup; Bootstrap's accordion needs its JS plugin and extra ARIA wiring |
+| In-page anchor links for regions | A JavaScript filter that hides cards | No JS, works with JS disabled, every region has a shareable URL (`destinations.html#india`) |
+| Ladakh photos from **Wikimedia Commons** (CC BY) | Unsplash only | No Unsplash Ladakh photo could be found and checked (Unsplash blocks automated lookups). Commons' API returns the exact author and licence, so the credit is guaranteed correct. Only CC BY licences (credit required, no share-alike) were used |
 | Testimonial carousel **does not auto-play** | Bootstrap's default `data-bs-ride="carousel"` | Moving content is hard to read and fails WCAG 2.2.2 (Pause, Stop, Hide) without a pause control |
 | Inline SVG icons | Font Awesome / an icon font | No extra download; icons inherit text colour via `currentColor` |
 | Stock photos from Unsplash, cropped by URL parameters | Download originals and resize locally | Gets the right size (1920×1080 hero, 1200×900 cards) without an extra image tool; Gulp then compresses them a further ~40% |
@@ -198,6 +218,7 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 | Header/footer duplicated in every HTML file | Changing a nav link means editing ~9 files | Use a template system: a Gulp include step, EJS server-rendering, or a static site generator |
 | Booking form has no backend | Requests aren't actually delivered | Express endpoint + express-validator + Nodemailer, or store in MongoDB |
 | Nav links to Destinations/Packages/About/Contact/detail pages 404 for now | Only until Phases 3–4 build those pages | n/a |
+| Non-featured destinations (Rajasthan, Amritsar, Thailand, Vietnam, Maldives) have no detail page | Their "Enquire" button goes straight to the booking form | Data-driven template (one detail page fed by JSON) |
 | Photos are single-size JPGs | Phones download the 1200px card image | `srcset`/`sizes` with 2–3 widths, plus WebP (Phase 5 candidate) |
 | Every destination page is hand-written HTML | 100 destinations = 100 files | Store destinations as data (JSON/MongoDB) and render one template per destination |
 
@@ -214,6 +235,9 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 | 5 | With "Reduce motion" turned on, the hero heading, text and buttons were **invisible** | The reduced-motion rule shortened animations to 0.01ms but kept their `animation-delay` (0.1–0.3s). With `animation-fill-mode: both`, an element holds its *starting* keyframe (`opacity: 0`) during the delay | Added `animation-delay: 0s !important` to the reduced-motion block. Found by screenshotting with Chrome's `--force-prefers-reduced-motion` flag |
 | 6 | Headless Chrome screenshots at 360px came out cropped and wider than 360px | New headless Chrome enforces a minimum window width of about 500px, so the "360px" page was really laid out wider | Loaded the page inside an `<iframe>` exactly 360px (and 768/1024px) wide, which gives a true viewport width |
 | 7 | Couldn't look up photographer names automatically | Unsplash and Pexels block automated requests with a bot check | Kept the source link for each photo in the README and listed the names as a manual to-do. The Unsplash License doesn't require credit, but crediting is good practice |
+| 8 | Ladakh gallery photos came out **330px wide** instead of 1200–1920px | Wikimedia's thumbnail service rounds requested widths to standard steps, so my "replace 320px in the URL" rule never matched the real `330px` URL | Replaced the number with a pattern match (`/\d+px-/`) and checked the real pixel size of every downloaded image with `sips` |
+| 9 | On the Destinations page, the **single Maldives card stretched across the whole row** | `repeat(auto-fit, minmax(280px, 1fr))` collapses empty columns and hands their space to the cards that exist; with one card, that card gets all of it | Capped cards inside region sections at `max-width: 26rem`. (Alternative: `auto-fill` keeps empty columns, but leaves a gap on rows of 3) |
+| 10 | I first reached for `!important` to colour a card's meta line | A general rule (`.wl-card__body p`) was more specific than the new class | Removed `!important` and wrote `.wl-card__body .card-meta`, which wins by specificity. `!important` would make future overrides harder |
 
 ---
 
@@ -305,3 +329,24 @@ Screen-reader users often pull up a list of all links on a page. Three links all
 
 **Q25. What is `text-wrap: balance`?** · *Complexity: 2/5*
 A newer CSS property that spreads a heading's words evenly over its lines, so you don't get one orphan word on the last line. Browsers that don't support it simply wrap normally. That's progressive enhancement.
+
+**Q26. Why did you use `<details>`/`<summary>` for the itinerary instead of Bootstrap's accordion?** · *Complexity: 3/5*
+`<details>` is built into HTML. It opens and closes with no JavaScript, it's keyboard-accessible, and screen readers announce "expanded/collapsed" automatically. The accordion needs Bootstrap's JS plugin plus `aria-expanded`/`aria-controls` wiring. Trade-off: `<details>` can't animate its height as easily, which matters less than robustness.
+
+**Q27. How do the region links on the Destinations page work, and what problem did the sticky bars cause?** · *Complexity: 3/5*
+Each link points at a section `id` (`href="#india"`), and the browser scrolls there with no JS. With two sticky bars (header and region nav) covering the top of the screen, the section heading would land underneath them. `scroll-margin-top: 9rem` on the sections tells the browser to stop scrolling that much earlier.
+
+**Q28. What's the difference between `auto-fit` and `auto-fill`?** · *Complexity: 3/5*
+Both create as many columns as fit. `auto-fill` keeps empty columns even when there aren't enough items, so a single card stays narrow. `auto-fit` collapses the empty columns to zero, so existing cards stretch to fill the row. I use `auto-fit` (rows look full) plus a `max-width` on cards in short rows. That came from a real bug (Challenge #9).
+
+**Q29. How does the gallery layout work?** · *Complexity: 3/5*
+`grid-template-areas` names the cells: on phones `"big big" / "a b"` (one large photo with two below), and from 768px `"big a" / "big b"` (large on the left, two stacked on the right). Each figure is assigned an area with `grid-area`. Rearranging the layout only means rewriting the area strings in a media query. The HTML never changes.
+
+**Q30. How did you handle image licensing?** · *Complexity: 2/5*
+Most photos are under the Unsplash License, which allows free use without credit (I still list sources). The Ladakh photos are from Wikimedia Commons under CC BY 2.0/4.0, which *requires* naming the author, linking the licence and saying if it was changed. I show the credit on the photo and in the README. I deliberately avoided share-alike (CC BY-SA) and non-commercial licences.
+
+**Q31. How did you draw the tick marks without an icon?** · *Complexity: 2/5*
+A `::before` box with only its right and bottom borders, rotated 45°, looks like a ✓. It takes the accent colour from a CSS variable and needs no extra file.
+
+**Q32. What is a breadcrumb, and how did you make it accessible?** · *Complexity: 2/5*
+It's the "Home / Destinations / Bali" trail that shows where a page sits in the site. It's a `<nav aria-label="Breadcrumb">` containing an `<ol>`, because the order matters, with `aria-current="page"` on the last item. The "/" separators are drawn by CSS, so screen readers don't read out slashes.

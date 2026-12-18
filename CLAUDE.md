@@ -9,7 +9,7 @@
 4. **Comment decisions in code**: a short "why" wherever a design choice is made.
 5. **INTERVIEW_GUIDE.md is written alongside the code**: 11 sections adapted to front-end. Log real problems in §10 as they happen; add every genuinely relevant question to §11 (no fixed count) and rate each one's complexity out of 5 using the scale at the top of §11.
 6. **README.md is for recruiters**: what it does, tech stack, screenshots, live link, how to run.
-7. **Commit after every working phase** with a clear message, then push to `origin main`.
+7. **Commit after every working phase** with a clear message. **Push to `origin main` only after the owner has tested the site** (owner's instruction, 2026-12-18: Phases 3–7 are committed locally, then pushed once the owner's final checks pass).
 
 ## Fixed decisions (don't revisit without asking)
 - Header/footer copied by hand into each page.

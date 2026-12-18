@@ -4,7 +4,8 @@
 > Updated at the end of every phase (and whenever a decision is made).
 
 **Last updated:** 2026-12-18
-**Current status:** Phases 1–2 ✅ complete. **Next up: Phase 3 (Destinations page + Bali, Kerala, Ladakh detail pages)**
+**Current status:** Phases 1–3 ✅ complete. **Next up: Phase 4 (Packages, About, Contact/Booking form + modal)**
+**Push policy:** Phases 3–7 are committed locally only; push to GitHub after the owner's final checks.
 **GitHub (public):** https://github.com/neerajnagala40-Hash/Portfolio-Project-1
 **Live site:** not deployed yet (Phase 6)
 
@@ -16,8 +17,8 @@
 |---|---|---|---|
 | 1 | Design system in CSS + Gulp pipeline + README/guide started | ✅ Done | 2026-12-18 |
 | 2 | Home page + shared header/footer (+ first stock photos) | ✅ Done | 2026-12-18 |
-| 3 | Destinations page + 3 detail pages (Bali, Kerala, Ladakh) | ⬜ Next | |
-| 4 | Packages, About, Contact/Booking form (+ Bootstrap modal) | ⬜ | |
+| 3 | Destinations page + 3 detail pages (Bali, Kerala, Ladakh) | ✅ Done (local commit) | 2026-12-18 |
+| 4 | Packages, About, Contact/Booking form (+ Bootstrap modal) | ⬜ Next | |
 | 5 | Responsiveness + accessibility pass (360/768/1024/1440, Lighthouse ≥ 90) | ⬜ | |
 | 6 | Deploy to Render as a static site from `dist/` | ⬜ | |
 | 7 | README (screenshots, live link) + INTERVIEW_GUIDE completed (all relevant Qs, each rated /5) | ⬜ | |
@@ -41,6 +42,12 @@
 | Icons | Inline SVG, no icon library | Claude, 2026-12-18 |
 | Browser testing method | Headless Chrome screenshots; pages loaded in exact-width iframes for 360/768/1024 (headless has a ~500px minimum window) | Claude, 2026-12-18 (Chrome extension wasn't connected) |
 | Interview questions | **No fixed count**: add every genuinely relevant question; rate each one's complexity 1–5 | User, 2026-12-18 |
+| Push timing | Commit each phase locally; push only after the owner tests the finished site | User, 2026-12-18 |
+| Autonomy | Claude completes Phases 3–7 without stopping, asking only when the owner is needed | User, 2026-12-18 |
+| Ladakh photos | Wikimedia Commons, CC BY only (no Unsplash Ladakh photo could be checked) | Claude, 2026-12-18 (flagged to owner) |
+| Destinations | 8 destinations in 3 regions; only Bali/Kerala/Ladakh have detail pages, the rest link to the booking form ("Enquire") | Claude, 2026-12-18 |
+| Itinerary | Native `<details>`, not Bootstrap accordion | Claude, 2026-12-18 |
+| Booking links | Pass `?trip=...&package=...` to `contact.html` for the form to pre-fill | Claude, 2026-12-18 |
 | npm audit warnings (37) | Accepted and documented. All are in gulp-imagemin's dev-only build tools; the forced fix is a breaking downgrade | Claude, documented in guide §8 |
 
 ---
@@ -49,14 +56,16 @@
 
 | File | What it is |
 |---|---|
-| `src/css/style.css` | Sections 1–8: design system (Phase 1). Sections 9–14: header/nav, hero + stats, features/split/steps, testimonials, CTA banner, footer (Phase 2) |
+| `src/css/style.css` | Sections 1–8: design system. 9–14: Home components. 15–20: page banner, region nav, detail layout, itinerary, gallery, price tiers |
 | `src/index.html` | **Home page**: sticky navbar, hero, stats strip, 3 featured destination cards, "Why Wanderlust" features, "How it works" steps, testimonials carousel, CTA banner, footer |
 | `src/pages/style-guide.html` | Visual preview of the design system, now with the shared header/footer and real photos |
-| `src/images/` | 5 photos: `hero-beach`, `bali-temple`, `kerala-houseboat`, `ladakh-road`, `travel-planning` (.jpg) |
+| `src/pages/destinations.html` | 8 destinations in 3 regions with sticky jump links |
+| `src/pages/bali.html`, `kerala.html`, `ladakh.html` | Detail pages: banner + breadcrumb, overview, highlights, day-by-day itinerary, sticky "at a glance" box, gallery, 3 price tiers |
+| `src/images/` | 23 photos (20 Unsplash, 3 Wikimedia Commons); full list in README Credits |
 | `src/js/` | Empty (`.gitkeep`); Bootstrap's bundle covers the menu and carousel |
 | `gulpfile.mjs` | Build: `clean` → parallel(`html`, `css`, `js`, `images`, `vendor`); default task also watches |
 | `README.md` | Recruiter-facing (screenshots + live link still to add) |
-| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–2 content, 25 Q&As (each rated for complexity out of 5), 7 challenges logged |
+| `INTERVIEW_GUIDE.md` | 11 adapted sections, Phases 1–3 content, 32 Q&As (each rated for complexity out of 5), 10 challenges logged |
 | `PROGRESS.md` | This file |
 | `CLAUDE.md` | Standing rules for the AI assistant (auto-read each session) |
 
@@ -91,6 +100,11 @@ To continue with Claude Code: open it **inside the Portfolio Project 1 folder** 
 - Built the Home page and the shared header/footer; copied header/footer into the style guide with `../` paths.
 - Tested at 360/768/1024/1440. Fixed: heading orphan word (`text-wrap: balance`); hero invisible with reduced motion (delays not zeroed).
 - Interview guide: Phase 2 sections, challenges #5–7, Q16–Q25.
+
+### 2026-12-18: Session 2 (Phase 3)
+- Owner asked for autonomous completion of Phases 3–7 with local commits only.
+- Photos: 15 more from Unsplash (checked on contact sheets); Ladakh from Wikimedia Commons (CC BY) with exact credits.
+- Built Destinations + Bali/Kerala/Ladakh pages. Fixed: Commons 330px thumbnails, stretched single card, removed an `!important`.
 
 **Open items / reminders for next session**
 - **Photographer names** for the 5 photos still need adding to README Credits. Open each link in the README table in a normal browser (the automated lookup was blocked).

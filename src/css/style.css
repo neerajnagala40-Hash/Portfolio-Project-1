@@ -23,6 +23,12 @@
     12. Testimonials carousel           (Phase 2)
     13. Call-to-action banner           (Phase 2)
     14. Site footer                     (Phase 2)
+    15. Page banner + breadcrumb        (Phase 3)
+    16. Region jump links               (Phase 3)
+    17. Destination detail layout       (Phase 3)
+    18. Itinerary (details/summary)     (Phase 3)
+    19. Photo gallery                   (Phase 3)
+    20. Price tiers                     (Phase 3)
    ========================================================================== */
 
 
@@ -837,3 +843,345 @@ p { max-width: 65ch; }  /* ~65 characters per line is the comfortable reading wi
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 .footer-bottom p { margin: 0; }
+
+
+/* ==========================================================================
+   15. PAGE BANNER + BREADCRUMB
+   A shorter version of the Home hero, used at the top of every inner page.
+   It reuses the hero's photo + overlay idea, so only the size changes.
+   ========================================================================== */
+.page-banner {
+  position: relative;
+  display: grid;
+  align-items: end;            /* title sits near the bottom of the photo */
+  min-height: clamp(260px, 42vh, 420px);
+  padding-block: var(--space-12) var(--space-8);
+  color: var(--color-white);
+  overflow: hidden;
+  background-color: var(--color-ink);   /* shown while the photo loads */
+}
+
+.page-banner__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Darker at the bottom, where the text is. */
+.page-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 32, 36, 0.25) 0%, rgba(8, 32, 36, 0.8) 100%);
+}
+
+.page-banner__content { position: relative; z-index: 1; }
+.page-banner h1 { color: var(--color-white); margin-bottom: var(--space-2); }
+.page-banner p { color: rgba(255, 255, 255, 0.92); font-size: var(--text-lg); margin-bottom: 0; }
+.page-banner :focus-visible { outline-color: var(--color-white); }
+
+/* A banner without a photo (e.g. the Contact page): plain brand colour. */
+.page-banner--plain { min-height: 0; background-color: var(--color-primary); }
+.page-banner--plain::after { content: none; }
+
+/* Bootstrap's breadcrumb, recoloured for the dark banner through its own
+   variables. The "/" divider is drawn by Bootstrap with CSS (::before), so
+   screen readers don't read out a row of slashes. */
+.page-banner .breadcrumb {
+  --bs-breadcrumb-divider-color: rgba(255, 255, 255, 0.7);
+  --bs-breadcrumb-item-active-color: rgba(255, 255, 255, 0.9);
+  --bs-breadcrumb-margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+}
+.page-banner .breadcrumb a { color: var(--color-white); }
+
+/* Quick facts row under a destination title: "7 days · Best: Apr–Oct ..." */
+.quick-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   16. REGION JUMP LINKS (Destinations page)
+   DECISION: plain in-page anchor links (#india) instead of a JavaScript
+   filter. They work with JS turned off, can be bookmarked and shared, and
+   the browser handles scrolling and focus for free.
+   ========================================================================== */
+.region-nav {
+  position: sticky;
+  top: 4.25rem;                /* sits just under the sticky site header */
+  z-index: 1020;
+  background-color: var(--color-sand);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--space-3);
+}
+
+.region-nav ul {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;            /* on narrow phones the chips scroll sideways instead of wrapping */
+}
+
+.region-nav a {
+  display: inline-block;
+  white-space: nowrap;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-primary);
+  transition: background-color var(--speed-fast) ease, color var(--speed-fast) ease;
+}
+.region-nav a:hover { background-color: var(--color-primary); color: var(--color-white); }
+
+/* Region sections need extra room above them when jumped to, because two
+   sticky bars (header + region nav) now cover the top of the screen. */
+.region-section { scroll-margin-top: 9rem; }
+.region-section + .region-section { padding-top: 0; }
+
+.region-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--color-border);
+}
+.region-heading h2 { margin-bottom: 0; }
+.region-heading p { margin: 0; color: var(--color-text-muted); }
+
+/* A small badge for trips that have their own detail page. */
+.tag--accent { color: var(--color-accent-dark); background-color: #fbe9dd; }
+
+
+/* ==========================================================================
+   17. DESTINATION DETAIL LAYOUT
+   Main text + a "Trip at a glance" box. One column on phones; from
+   1024px the box moves to the right and sticks while you scroll.
+   ========================================================================== */
+.detail-layout {
+  display: grid;
+  gap: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .detail-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+  .glance { position: sticky; top: 6rem; }
+}
+
+.detail-layout section + section { margin-top: var(--space-12); }
+
+.glance {
+  padding: var(--space-6);
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.glance h2 { font-size: var(--text-xl); }
+
+/* Label on the left, value on the right; Grid keeps every row aligned. */
+.glance dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.glance dt { color: var(--color-text-muted); font-weight: 500; }
+.glance dd { margin: 0; font-weight: 600; text-align: right; }
+.glance .btn { width: 100%; }
+.glance .btn + .btn { margin-top: var(--space-3); }
+
+/* Checkmark list: the tick is drawn with CSS borders (a rotated "L"), so
+   no icon file is needed and it takes the accent colour. */
+.check-list {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .check-list { grid-template-columns: 1fr 1fr; }
+}
+.check-list li { position: relative; padding-left: var(--space-8); }
+.check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  top: 0.3rem;
+  width: 0.5rem;
+  height: 0.9rem;
+  border: solid var(--color-accent);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+
+/* ==========================================================================
+   18. ITINERARY (native <details>/<summary>)
+   DECISION: HTML's own <details> element instead of Bootstrap's accordion.
+   Opening and closing works with zero JavaScript, it is keyboard- and
+   screen-reader-accessible by default, and the browser's find-in-page
+   (Ctrl+F) can even open a closed day to show a match.
+   ========================================================================== */
+.itinerary { display: grid; gap: var(--space-3); }
+
+.day {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.day summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;            /* hides the default triangle (Firefox) */
+}
+.day summary::-webkit-details-marker { display: none; }  /* ...and in Safari */
+
+/* Our own +/- indicator, pushed to the right edge. */
+.day summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: var(--text-xl);
+  line-height: 1;
+  color: var(--color-primary);
+}
+.day[open] summary::after { content: "\2212"; }  /* a proper minus sign */
+
+.day__num {
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+}
+
+.day__body { padding: 0 var(--space-6) var(--space-6); color: var(--color-text-muted); }
+.day__body p { margin-bottom: 0; }
+
+
+/* ==========================================================================
+   19. PHOTO GALLERY
+   DECISION: the first photo is large and the other two stack beside it.
+   grid-template-areas names each slot, so the layout reads like a picture
+   of itself and can be rearranged per breakpoint without touching HTML.
+   ========================================================================== */
+.gallery {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "big big"
+    "a   b";
+}
+
+@media (min-width: 768px) {
+  .gallery {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+      "big a"
+      "big b";
+  }
+}
+
+.gallery figure { margin: 0; position: relative; overflow: hidden; border-radius: var(--radius-md); }
+.gallery figure:nth-child(1) { grid-area: big; }
+.gallery figure:nth-child(2) { grid-area: a; }
+.gallery figure:nth-child(3) { grid-area: b; }
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Caption sits over the bottom of the photo on a dark strip. */
+.gallery figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--space-6) var(--space-3) var(--space-2);
+  background: linear-gradient(transparent, rgba(8, 32, 36, 0.85));
+  color: var(--color-white);
+  font-size: var(--text-sm);
+}
+.gallery figcaption small { display: block; opacity: 0.85; font-size: 0.75rem; }
+.gallery figcaption a { color: var(--color-white); }
+
+
+/* ==========================================================================
+   20. PRICE TIERS
+   Used on every destination page (compact) and the Packages page (full).
+   ========================================================================== */
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.tier {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  background-color: var(--color-white);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* The recommended tier gets a coloured border and a label. */
+.tier--featured { border-color: var(--color-primary); position: relative; }
+.tier__badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tier h3 { margin-bottom: var(--space-1); }
+.tier .price { font-size: var(--text-2xl); font-family: var(--font-heading); }
+.tier__per { font-size: var(--text-sm); color: var(--color-text-muted); }
+.tier ul { margin: var(--space-4) 0 var(--space-6); padding-left: var(--space-6); color: var(--color-text-muted); }
+.tier .btn { margin-top: auto; }   /* buttons line up at the bottom of every tier */
+
+/* Small helpers added with Phase 3 */
+/* Selectors include the parent (.wl-card__body, .page-banner) so they beat
+   the general "p" rules above by specificity, instead of using !important. */
+.wl-card__body .card-meta { font-size: var(--text-sm); font-weight: 600; color: var(--color-primary); }
+.page-banner .banner-credit { margin-top: var(--space-3); font-size: 0.75rem; opacity: 0.85; }
+.page-banner .banner-credit a { color: var(--color-white); }
+
+/* A region with only one or two trips would otherwise stretch its cards
+   across the whole row (auto-fit gives empty space to existing columns).
+   Capping each card keeps them the same size as cards in fuller rows. */
+.region-section .card-grid > * { max-width: 26rem; }
