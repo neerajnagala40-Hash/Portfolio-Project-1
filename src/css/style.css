@@ -342,6 +342,9 @@ p { max-width: 65ch; }  /* ~65 characters per line is the comfortable reading wi
 
 .tag {
   display: inline-block;
+  /* Inside a flex column (the card body) children stretch to full width by
+     default; flex-start keeps the tag only as wide as its text. */
+  align-self: flex-start;
   padding: var(--space-1) var(--space-3);
   font-size: var(--text-sm);
   font-weight: 600;

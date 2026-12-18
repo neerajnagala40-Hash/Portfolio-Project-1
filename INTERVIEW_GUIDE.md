@@ -178,6 +178,7 @@ Naming follows a light **BEM-style** convention (`block__element`, `block--modif
 | 1 | `require('gulp-imagemin')` can't work | gulp-imagemin v9 is published **only as an ES module** | Renamed the build file to `gulpfile.mjs` and used `import` |
 | 2 | `npm install` reported 37 vulnerabilities | Old dependencies inside imagemin's binary-download helpers | Investigated: dev-only build tooling, not shipped to users. The forced fix is a breaking downgrade, so we documented the warnings and accepted them (see §8) |
 | 3 | Gulp 5 can corrupt images | Gulp 5 reads files as UTF-8 text by default, which mangles binary JPG/PNG bytes | Prevented by passing `{ encoding: false }` to `src()` for images; verified the output files are valid images |
+| 4 | Region tags ("Asia", "India") stretched across the whole card | The card body is a flex column, and flex children default to `align-items: stretch` | Added `align-self: flex-start` to `.tag` so it's only as wide as its text. Found while testing in the browser at 360px and 1440px |
 
 ---
 
