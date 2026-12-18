@@ -1,0 +1,25 @@
+{
+  "name": "portfolio-project-1",
+  "version": "1.0.0",
+  "description": "Wanderlust: a responsive, accessible multi-page travel agency website built with HTML5, CSS3 and Bootstrap, with a Gulp build pipeline.",
+  "scripts": {
+    "build": "gulp build",
+    "start": "gulp",
+    "clean": "gulp clean"
+  },
+  "keywords": [],
+  "author": "Neeraj Nagala",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "gulp": "^5.0.1",
+    "gulp-imagemin": "^9.2.0"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

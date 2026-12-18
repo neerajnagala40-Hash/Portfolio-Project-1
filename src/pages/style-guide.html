@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Required for responsive design: without it, phones pretend to be
+       ~980px wide and shrink the page instead of using our media queries. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style Guide | Wanderlust</title>
+  <meta name="description" content="Wanderlust design system: colours, typography, buttons and cards.">
+  <!-- Order matters: Bootstrap first, our stylesheet second, so ours wins ties. -->
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* Page-only styles for the colour swatches. Kept inline because they
+       are used on this one reference page and nowhere else on the site. */
+    .swatch { border-radius: var(--radius-md); overflow: hidden; background: var(--color-white); box-shadow: var(--shadow-sm); }
+    .swatch__chip { height: 96px; }
+    .swatch__label { padding: var(--space-3) var(--space-4); font-size: var(--text-sm); }
+    .swatch__label code { color: var(--color-text-muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <main id="main">
+    <section class="section" aria-labelledby="sg-title">
+      <div class="container-wl">
+        <header class="section-header animate-fade-up">
+          <span class="eyebrow">Phase 1</span>
+          <h1 id="sg-title">Wanderlust Style Guide</h1>
+          <p class="lead-text">Every colour, font size, button and card the site is built from. Each one is defined once in <code>css/style.css</code>.</p>
+        </header>
+      </div>
+    </section>
+
+    <section class="section section--tinted" aria-labelledby="colours-title">
+      <div class="container-wl">
+        <h2 id="colours-title">Colours</h2>
+        <div class="card-grid">
+          <div class="swatch"><div class="swatch__chip" style="background: var(--color-primary)"></div><div class="swatch__label"><strong>Primary</strong><br><code>--color-primary</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--color-accent)"></div><div class="swatch__label"><strong>Accent</strong><br><code>--color-accent</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--color-sand); border-bottom: 1px solid var(--color-border)"></div><div class="swatch__label"><strong>Sand</strong><br><code>--color-sand</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--color-text)"></div><div class="swatch__label"><strong>Text</strong><br><code>--color-text</code></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="type-title">
+      <div class="container-wl">
+        <h2 id="type-title">Typography</h2>
+        <p style="font-family: var(--font-heading); font-size: var(--text-4xl)">Heading 1: Explore Bali</p>
+        <p style="font-family: var(--font-heading); font-size: var(--text-3xl)">Heading 2: Featured Destinations</p>
+        <p style="font-family: var(--font-heading); font-size: var(--text-xl)">Heading 3: Day 1, Arrival in Ubud</p>
+        <p class="lead-text">Lead text: a short introduction under a heading.</p>
+        <p>Body text: comfortable for reading, capped at about 65 characters per line so the eye doesn't get lost jumping back to the start of each line.</p>
+      </div>
+    </section>
+
+    <section class="section section--tinted" aria-labelledby="buttons-title">
+      <div class="container-wl">
+        <h2 id="buttons-title">Buttons</h2>
+        <div class="flex-row">
+          <a class="btn btn-brand" href="#">Explore destinations</a>
+          <a class="btn btn-accent" href="#">Book now</a>
+          <a class="btn btn-outline-brand" href="#">View packages</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cards-title">
+      <div class="container-wl">
+        <h2 id="cards-title">Cards</h2>
+        <!-- Photos arrive in Phase 2; the tinted box shows the reserved image space. -->
+        <div class="card-grid">
+          <article class="wl-card animate-fade-up delay-1">
+            <div class="wl-card__media"></div>
+            <div class="wl-card__body">
+              <span class="tag">Asia</span>
+              <h3>Bali, Indonesia</h3>
+              <p>Rice terraces, temples and sunsets over the Indian Ocean.</p>
+              <div class="wl-card__footer">
+                <span class="price">from ₹54,999</span>
+                <a class="btn btn-outline-brand btn-sm" href="#">Details</a>
+              </div>
+            </div>
+          </article>
+          <article class="wl-card animate-fade-up delay-2">
+            <div class="wl-card__media"></div>
+            <div class="wl-card__body">
+              <span class="tag">India</span>
+              <h3>Kerala</h3>
+              <p>Houseboats on the backwaters and misty tea hills.</p>
+              <div class="wl-card__footer">
+                <span class="price">from ₹24,999</span>
+                <a class="btn btn-outline-brand btn-sm" href="#">Details</a>
+              </div>
+            </div>
+          </article>
+          <article class="wl-card animate-fade-up delay-3">
+            <div class="wl-card__media"></div>
+            <div class="wl-card__body">
+              <span class="tag">India</span>
+              <h3>Ladakh</h3>
+              <p>High-altitude lakes, monasteries and mountain passes.</p>
+              <div class="wl-card__footer">
+                <span class="price">from ₹32,999</span>
+                <a class="btn btn-outline-brand btn-sm" href="#">Details</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

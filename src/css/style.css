@@ -1,0 +1,413 @@
+/* ==========================================================================
+   Wanderlust: main stylesheet
+   ==========================================================================
+   Loaded AFTER bootstrap.min.css on every page, so these rules win whenever
+   both target the same element (the cascade: same specificity, later wins).
+
+   DECISION: one stylesheet split into clear sections instead of several
+   files joined with @import. Each @import is an extra network request that
+   blocks rendering, and this project has no bundler to merge them.
+
+   Sections:
+     1. Design tokens (custom properties)
+     2. Base / reset
+     3. Typography
+     4. Layout helpers
+     5. Buttons
+     6. Cards
+     7. Accessibility helpers
+     8. Animations + reduced motion
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. DESIGN TOKENS
+   Every colour, size and speed lives here. Change a value once and the whole
+   site updates. That's the point of a design system.
+   ========================================================================== */
+:root {
+  /* --- Colours ---
+     DECISION: contrast ratios were checked against WCAG AA (4.5:1 minimum
+     for normal text). Values noted next to each text colour. */
+  --color-primary: #0f5c63;        /* deep teal (ocean). White on it: ~7.7:1 */
+  --color-primary-dark: #0a4247;   /* hover/pressed state for primary */
+  --color-primary-light: #e3f0f1;  /* soft tinted backgrounds */
+  --color-accent: #b4531a;         /* sunset orange. White on it: ~5.0:1 */
+  --color-accent-dark: #8f4114;
+  --color-sand: #faf7f2;           /* warm page background */
+  --color-white: #ffffff;
+  --color-text: #1e2a32;           /* body text on sand: ~13:1 */
+  --color-text-muted: #55626b;     /* secondary text on white: ~6.3:1 */
+  --color-border: #e2ddd5;
+  --color-focus: #b4531a;          /* focus ring = accent, visible on light and teal */
+
+  /* --- Typography ---
+     DECISION: system font stacks instead of a web font (e.g. Google Fonts).
+     No extra download, no external request, text appears instantly. */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif; /* serif headings feel "travel magazine" */
+
+  /* Type scale. clamp(min, preferred, max) lets headings grow smoothly with
+     the screen width instead of jumping at each breakpoint. */
+  --text-sm: 0.875rem;                              /* 14px */
+  --text-base: 1rem;                                /* 16px, browser default, respects user zoom */
+  --text-lg: 1.125rem;                              /* 18px */
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+  --text-4xl: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+
+  --line-height-tight: 1.2;
+  --line-height-body: 1.6;
+
+  /* --- Spacing scale ---
+     DECISION: every gap is a multiple of 4px (0.25rem). A fixed scale keeps
+     spacing consistent and stops "random" values like 13px creeping in. */
+  --space-1: 0.25rem;  /* 4px  */
+  --space-2: 0.5rem;   /* 8px  */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-24: 6rem;    /* 96px */
+
+  /* --- Shape & depth --- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(30, 42, 50, 0.08);
+  --shadow-md: 0 8px 24px rgba(30, 42, 50, 0.12);
+
+  /* --- Motion --- */
+  --speed-fast: 150ms;
+  --speed-normal: 300ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* --- Layout --- */
+  --container-max: 1200px;
+  --container-padding: var(--space-4);
+
+  /* DECISION: map our tokens onto Bootstrap's own CSS variables, so any
+     Bootstrap component (navbar, modal, carousel) automatically uses our
+     brand colours and fonts without fighting it with !important. */
+  --bs-body-font-family: var(--font-body);
+  --bs-body-color: var(--color-text);
+  --bs-body-bg: var(--color-sand);
+  --bs-link-color-rgb: 15, 92, 99;          /* same as --color-primary */
+  --bs-link-hover-color-rgb: 10, 66, 71;    /* same as --color-primary-dark */
+  --bs-border-color: var(--color-border);
+}
+
+/* Breakpoint changes to tokens.
+   DECISION: mobile-first. The base values above are for phones (360px+);
+   larger screens ADD to them with min-width queries. Phones download and
+   apply the fewest rules, and the layout can only grow, never break down. */
+@media (min-width: 768px) {
+  :root { --container-padding: var(--space-8); }
+}
+@media (min-width: 1440px) {
+  :root { --container-max: 1320px; }
+}
+
+
+/* ==========================================================================
+   2. BASE / RESET
+   (Bootstrap's "Reboot" already normalises browsers, so this is kept small.)
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;  /* turned off for reduced-motion users in section 8 */
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background-color: var(--color-sand);
+}
+
+/* Images never overflow their container and never stretch out of shape. */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* ==========================================================================
+   3. TYPOGRAPHY
+   ========================================================================== */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-xl); }
+h4 { font-size: var(--text-lg); }
+
+p { max-width: 65ch; }  /* ~65 characters per line is the comfortable reading width */
+
+.eyebrow {
+  /* small label shown above a heading, e.g. "FEATURED DESTINATIONS" */
+  display: inline-block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-2);
+}
+
+.lead-text {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   4. LAYOUT HELPERS
+   DECISION: CSS Grid for page-level layout (rows AND columns), Flexbox for
+   components that line things up in one direction (button rows, nav links).
+   ========================================================================== */
+.container-wl {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.section {
+  padding-block: var(--space-16);
+}
+
+@media (min-width: 1024px) {
+  .section { padding-block: var(--space-24); }
+}
+
+.section--tinted { background-color: var(--color-primary-light); }
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-12);
+}
+.section-header p { margin-inline: auto; }
+
+/*
+ * Responsive card grid.
+ * DECISION: auto-fit + minmax() creates as many columns as fit, each at
+ * least 280px wide. One rule gives 1 column on phones, 2 on tablets and
+ * 3–4 on desktops, with no media queries needed.
+ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-6);
+}
+
+.flex-row {
+  display: flex;
+  flex-wrap: wrap;          /* items drop to the next line on narrow screens */
+  gap: var(--space-4);
+  align-items: center;
+}
+
+
+/* ==========================================================================
+   5. BUTTONS
+   DECISION: built ON TOP of Bootstrap's .btn by setting its --bs-btn-*
+   variables, so we inherit its focus, disabled and size behaviour and only
+   change the colours. Usage: <a class="btn btn-brand">.
+   ========================================================================== */
+.btn {
+  --bs-btn-padding-x: var(--space-6);
+  --bs-btn-padding-y: var(--space-3);
+  --bs-btn-font-weight: 600;
+  --bs-btn-border-radius: var(--radius-pill);
+  transition: background-color var(--speed-fast) ease,
+              color var(--speed-fast) ease,
+              transform var(--speed-fast) ease,
+              box-shadow var(--speed-fast) ease;
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.btn:active { transform: translateY(0); }
+
+.btn-brand {
+  --bs-btn-color: var(--color-white);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-hover-bg: var(--color-primary-dark);
+  --bs-btn-hover-border-color: var(--color-primary-dark);
+  --bs-btn-active-color: var(--color-white);
+  --bs-btn-active-bg: var(--color-primary-dark);
+  --bs-btn-active-border-color: var(--color-primary-dark);
+}
+
+.btn-accent {
+  --bs-btn-color: var(--color-white);
+  --bs-btn-bg: var(--color-accent);
+  --bs-btn-border-color: var(--color-accent);
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-hover-bg: var(--color-accent-dark);
+  --bs-btn-hover-border-color: var(--color-accent-dark);
+  --bs-btn-active-color: var(--color-white);
+  --bs-btn-active-bg: var(--color-accent-dark);
+  --bs-btn-active-border-color: var(--color-accent-dark);
+}
+
+.btn-outline-brand {
+  --bs-btn-color: var(--color-primary);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-active-color: var(--color-white);
+  --bs-btn-active-bg: var(--color-primary-dark);
+  --bs-btn-active-border-color: var(--color-primary-dark);
+}
+
+
+/* ==========================================================================
+   6. CARDS
+   DECISION: a custom .wl-card component instead of Bootstrap's .card, because
+   the hover lift, image zoom and grid-friendly layout would need more
+   overrides than writing it from scratch.
+   ========================================================================== */
+.wl-card {
+  display: flex;
+  flex-direction: column;     /* image on top, body below; body stretches */
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;           /* clips the zooming image to the rounded corners */
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--speed-normal) var(--ease-out),
+              box-shadow var(--speed-normal) var(--ease-out);
+}
+
+/* DECISION: :focus-within lifts the card for keyboard users too, not just
+   for mouse hover, so both get the same feedback. */
+.wl-card:hover,
+.wl-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.wl-card__media {
+  aspect-ratio: 4 / 3;        /* reserves space before the image loads, so the page doesn't jump around */
+  overflow: hidden;
+  background-color: var(--color-primary-light);
+}
+
+.wl-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* fill the box without stretching the photo */
+  transition: transform var(--speed-normal) var(--ease-out);
+}
+
+.wl-card:hover .wl-card__media img { transform: scale(1.06); }
+
+.wl-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;                    /* equal-height cards: body fills leftover space */
+  padding: var(--space-6);
+}
+
+.wl-card__body p { color: var(--color-text-muted); margin-bottom: 0; }
+
+.wl-card__footer {
+  margin-top: auto;           /* pushes price/button to the bottom of every card */
+  padding-top: var(--space-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: var(--text-lg);
+}
+
+.tag {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  border-radius: var(--radius-pill);
+}
+
+
+/* ==========================================================================
+   7. ACCESSIBILITY HELPERS
+   ========================================================================== */
+
+/* DECISION: :focus-visible shows a strong outline only for keyboard users,
+   so mouse clicks don't leave a ring behind, but keyboard users never lose
+   track of where they are. Never remove focus outlines without a replacement. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* "Skip to main content" link: hidden until a keyboard user presses Tab,
+   then it lets them jump past the navigation straight to the content. */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 2000;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+  transition: transform var(--speed-fast) ease;
+}
+.skip-link:focus { transform: translateY(0); color: var(--color-white); }
+
+
+/* ==========================================================================
+   8. ANIMATIONS + REDUCED MOTION
+   ========================================================================== */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* DECISION: "both" keeps the start state during the delay and the end state
+   afterwards, so elements don't flash before animating. */
+.animate-fade-up {
+  animation: fade-up 0.7s var(--ease-out) both;
+}
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+
+/* DECISION: some people get dizzy or nauseous from motion and turn on
+   "Reduce motion" in their operating system. We respect that setting by
+   switching off animations, transitions and smooth scrolling for them. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto; }
+}
